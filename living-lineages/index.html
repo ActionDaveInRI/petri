@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#14282a" name="theme-color"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="yes" name="mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="PETRI" name="apple-mobile-web-app-title"/><title>PETRI — Living Lineages · Touch edition</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" href="./icons/icon-192.png"><style>:root{color-scheme:dark;--bg:#112326;--panel:#1b3032;--panel2:#253d3e;--line:#a9beb226;--muted:#b2c4ba;--text:#f0eee1;--gold:#dec993;--goo:#9fca94;--hairy:#e5ab7a;--shelly:#a1c6dc;--mixo:#d7a3c4;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--ui-scale:1;--app-h:100vh;--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);--header:68px;--census:84px;--dock:86px;--pane:382px}
+@supports(height:100dvh){:root{--app-h:100dvh}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:calc(15px * var(--ui-scale));-webkit-text-size-adjust:100%;overscroll-behavior:none}body{height:var(--app-h);position:relative}button,input,select{font:inherit}button{appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:manipulation;border:1px solid var(--line);border-radius:10px;min-width:44px;min-height:44px;padding:10px 14px;background:#233a3b;color:var(--text);line-height:1.25;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s,transform .12s}button:active{transform:translateY(1px)}button:hover{border-color:#b8cbb65c;background:#2c4545}button:disabled{opacity:.46;cursor:default}button.active,button[aria-pressed=true],button.primary{background:var(--gold);border-color:var(--gold);color:#1b302e}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.icon{font-size:23px;padding:0;width:44px;min-width:44px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}.quiet{border-color:transparent;background:transparent;color:var(--muted)}.wide{width:100%;margin-top:10px}.button-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.button-grid>button{overflow-wrap:anywhere}.hidden,[hidden],#legacyBindings{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.eyebrow{font:calc(11px * var(--ui-scale))/1.4 var(--mono);letter-spacing:1.25px;text-transform:uppercase;color:var(--muted)}.subtle,.small-note{color:var(--muted);font-size:calc(13px * var(--ui-scale));line-height:1.6}.mono,.data-text{font-family:var(--mono)}.data-text{font-size:calc(13px * var(--ui-scale));line-height:1.7;overflow-wrap:anywhere}.spacer{flex:1}p{line-height:1.65}h2{font:normal 30px/1.12 Georgia,serif;margin:6px 0 15px;letter-spacing:-.35px}h3{font-size:calc(16px * var(--ui-scale));font-weight:600;margin:0 0 12px}select,input[type=text]{font-size:16px;line-height:1.2;min-height:44px;max-width:100%;min-width:0;background:#102628;border:1px solid #a7bdb341;color:var(--text);border-radius:8px;padding:10px 12px}input[type=range]{width:100%;accent-color:var(--gold);min-height:40px;touch-action:pan-y}input[type=file]{display:none}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h3{margin:0}canvas{display:block}
+/* A quiet frame around the field, not a dashboard. */
+#appHeader{height:calc(var(--header) + var(--top));padding:calc(var(--top) + 9px) calc(22px + var(--right)) 9px calc(22px + var(--left));display:flex;align-items:center;gap:28px;background:#15292b;position:absolute;z-index:10;top:0;left:0;right:0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}.wordmark{display:block;font:28px/1 Georgia,serif;letter-spacing:4px}.subtitle{display:block;font-size:11px;letter-spacing:1.5px;color:var(--muted);margin-top:5px}.logo{width:36px;height:36px;border:1px solid #a4bfa7;border-radius:50%;position:relative;box-shadow:inset 0 0 0 5px #15292b,inset 0 0 0 6px #8daa8733}.logo:before,.logo:after,.logo i{content:"";position:absolute;border-radius:50%;background:#b5c594}.logo:before{width:8px;height:8px;left:8px;top:10px}.logo:after{width:6px;height:6px;left:18px;top:18px}.logo i{width:4px;height:4px;left:20px;top:8px}.world-status{display:flex;align-items:center;gap:10px;font:calc(12px * var(--ui-scale)) var(--mono);color:var(--muted);flex:1}.live-dot{width:5px;height:5px;border-radius:50%;background:#b9d6a2}body.is-paused .live-dot{background:var(--gold)}#runStatus{border-left:1px solid var(--line);padding-left:12px;font-family:var(--sans)}.header-actions{display:flex;gap:6px;align-items:center}.nav-button{display:flex;gap:9px;align-items:center;background:transparent;border-color:transparent}.nav-button>span:first-child{font-size:22px;color:var(--gold)}
+.census-strip{position:absolute;top:calc(var(--header) + var(--top));height:var(--census);left:0;right:0;z-index:9;display:flex;justify-content:center;align-items:center;gap:8px;padding:10px calc(22px + var(--right)) 10px calc(22px + var(--left));background:linear-gradient(#14282aec,#14282ad9);border-bottom:1px solid var(--line)}.species-card{display:grid;grid-template-columns:46px auto auto;grid-template-rows:auto auto;align-items:center;column-gap:10px;padding:5px 14px 5px 5px;min-width:152px;max-width:224px;flex:1;border-radius:12px;background:#20363769;text-align:left}.species-card canvas{grid-row:1/3;grid-column:1;width:46px;height:46px}.species-name{font-size:calc(14px * var(--ui-scale));color:var(--muted)}.species-card strong{font:calc(21px * var(--ui-scale))/1 var(--mono);grid-column:3;grid-row:1/3;text-align:right;letter-spacing:-.5px}.species-gen{font:calc(11px * var(--ui-scale)) var(--mono);opacity:.72}.species-card.selected-species{border-color:#d5c38c70;background:#36433b}.species-card.extinct{opacity:.6}.species-card:focus-visible{z-index:2}
+.viewport{position:absolute;top:calc(var(--top) + var(--header) + var(--census));left:0;right:0;bottom:calc(var(--dock) + var(--bottom));overflow:hidden;background:#12282b;transition:right .16s}#dish{width:100%;height:100%;touch-action:none;cursor:crosshair;outline-offset:-3px}.view-heading{position:absolute;top:19px;left:calc(22px + var(--left));color:#becabc9e;pointer-events:none;font:12px var(--mono);display:flex;gap:14px}.view-heading #habitatLabel{font-family:var(--sans)}.view-buttons{position:absolute;right:calc(18px + var(--right));top:10px;display:flex;gap:3px}.view-buttons button{background:#162d30df;border-color:transparent;font-size:14px;min-width:44px}.view-buttons .icon{font-size:20px}.notice{position:absolute;z-index:20;top:65px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:12px 17px;font-size:14px;background:#294137f5;border:1px solid #c6b98a7d;border-radius:12px;text-align:center;box-shadow:0 10px 30px #0003;opacity:0;pointer-events:none;transition:opacity .2s}.notice.show{opacity:1}.paused-banner{display:none;position:absolute;top:15px;left:50%;transform:translateX(-50%);background:#142629d9;border:1px solid var(--line);border-radius:20px;padding:8px 14px;font-size:13px;pointer-events:none}.first-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:4px 6px 4px 16px;background:#203936ed;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px;width:max-content;max-width:calc(100% - 28px)}.first-hint>span{color:var(--text);font-weight:500}.empty-note{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:25px;background:#233b39ee;border:1px solid var(--line);border-radius:14px;width:330px;max-width:90%;text-align:center}.selection-echo{position:absolute;left:50%;bottom:80px;font-size:13px;color:var(--gold);pointer-events:none}
+.control-dock{position:absolute;z-index:15;bottom:calc(14px + var(--bottom));left:50%;transform:translateX(-50%);height:62px;display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px - var(--left) - var(--right));padding:5px 7px;border:1px solid #afc3af40;background:#1b3335f5;border-radius:17px;box-shadow:0 8px 30px #0003}.tool-group{display:flex;gap:4px}.dock-tool{display:flex;align-items:center;gap:8px;background:transparent;border-color:transparent;min-width:90px;padding:9px 12px}.dock-tool .tool-icon{font-size:22px;line-height:1}.dock-rule{height:30px;border-left:1px solid var(--line);margin:0 3px}.play-toggle{width:48px;font-size:22px;border-color:transparent;background:#2c4644}.speed-control select{width:70px;min-width:62px;background:transparent;border-color:transparent}.pacing-note{position:absolute;bottom:calc(100% + 5px);right:8px;white-space:nowrap;font-size:11px;background:#2e3026d9;padding:4px 8px;border-radius:6px;color:var(--gold)}.tool-tray{position:absolute;z-index:25;bottom:calc(var(--bottom) + 90px);left:50%;transform:translateX(-50%);width:min(540px,calc(100% - 24px));padding:16px;background:#1e3638;border:1px solid #91a99160;border-radius:20px;box-shadow:0 14px 55px #0007}.tool-tray h3{font:23px Georgia,serif;margin:4px 0 0}.add-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}.add-grid button{padding:8px 3px;display:flex;flex-direction:column;align-items:center;gap:6px;background:#294141}.add-grid canvas{width:70px;height:70px;max-width:100%}.add-grid b{font-weight:500}.add-grid span{font-size:12px;color:var(--muted);line-height:1.3}.action-ribbon{position:absolute;z-index:19;bottom:calc(var(--bottom) + 89px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);width:max-content;padding:8px 10px 8px 14px;border-radius:13px;border:1px solid #cba07d7f;background:#2a3534f7;font-size:13px}.action-ribbon span{max-width:330px;line-height:1.45}.action-ribbon button{font-size:13px}.reveal-ui{display:none;position:absolute;z-index:30;left:calc(14px + var(--left));bottom:calc(14px + var(--bottom));background:#1d3435df;border-radius:22px;box-shadow:0 5px 30px #0003}body[data-view=cinema] #appHeader,body[data-view=cinema] .census-strip,body[data-view=cinema] .control-dock,body[data-view=cinema] .inspector,body[data-view=cinema] .view-buttons,body[data-view=cinema] .view-heading,body[data-view=cinema] .first-hint,body[data-view=cinema] .tool-tray,body[data-view=cinema] .action-ribbon{display:none!important}body[data-view=cinema] .viewport{inset:0!important}body[data-view=cinema] .reveal-ui{display:block}
+/* One inspector, with a mobile peek state and real depth on demand. */
+.inspector{display:none;position:absolute;z-index:20;top:calc(var(--header) + var(--census) + var(--top) + 10px);bottom:calc(var(--dock) + var(--bottom));right:calc(14px + var(--right));width:var(--pane);max-width:calc(100% - 24px);background:#1b3032;border:1px solid #abc2ad3d;border-radius:20px;box-shadow:0 18px 60px #0003;overflow:hidden}.inspector.open{display:flex;flex-direction:column}.inspector-head{display:flex;align-items:center;padding:17px 16px 12px;gap:8px;flex-shrink:0}.inspector-head>div{flex:1;min-width:0}.inspector-head h2{font:30px Georgia,serif;margin:4px 0}.inspector-head p{color:var(--muted);font-size:12px;line-height:1.4;margin:0}.follow-toggle{font-size:13px;padding:9px 10px;min-width:57px;background:transparent}.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);padding:0 14px 8px;flex-shrink:0}.tabs button{border-color:transparent;background:transparent;flex:1;color:var(--muted);border-radius:9px;min-height:44px;padding:9px 7px;font-size:calc(14px * var(--ui-scale))}.tabs button[aria-selected=true]{background:#3b4c42;color:#ede6cb;border-color:#bdb0803d}.inspector-scroll{overflow-y:auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#60756b transparent;padding:0 18px 18px}.specimen-hero{margin:0 -6px 10px}.specimen-view{position:relative;height:234px;background:radial-gradient(ellipse,#3c574849,transparent 70%)}#specimen{width:100%;height:100%}.portrait-expand{position:absolute;right:0;top:8px;width:44px;height:44px;border-color:transparent;background:transparent;font-size:20px;color:var(--muted)}.hero-caption{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;color:var(--muted);font-size:calc(11px * var(--ui-scale));padding:0 4px 10px}.hero-caption #specimenAge{opacity:.72}.state{border:1px solid var(--line);padding:5px 8px;border-radius:20px;color:var(--text);font-size:calc(12px * var(--ui-scale))}.vitals{display:flex;justify-content:space-around;gap:10px;margin:0 0 14px}.vital{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:70px}.vital>span{color:var(--muted);font-size:calc(13px * var(--ui-scale))}.vital-track{width:64px;height:64px;background:#425b52;border-radius:50%;position:relative;display:grid;place-items:center;border:1px solid #ffffff08}.vital-track{background:conic-gradient(var(--tone) var(--level),#3b5353 0)}.vital-track:before{content:"";position:absolute;inset:5px;background:var(--panel);border-radius:50%}.vital-track b{position:relative;font:calc(15px * var(--ui-scale)) var(--mono);font-weight:500}.readiness{font-size:calc(13px * var(--ui-scale));color:#d1dbc4;line-height:1.6;border-left:2px solid #a3b68e7a;background:#b1bf9609;padding:9px 12px;margin:0 0 14px}.color-key{display:flex;flex-direction:column;gap:5px}.part-key{width:100%;display:flex;gap:9px;align-items:center;text-align:left;min-height:44px;border-color:transparent;background:#29424080;padding:9px 10px;font-size:calc(13px * var(--ui-scale))}.part-key i{width:12px;height:12px;border:1px solid #ffffff4a;border-radius:4px;flex-shrink:0;box-shadow:0 0 10px #ffffff05}.part-key span{flex:1}.part-key b{font:12px var(--mono);font-weight:500;color:var(--muted)}.gene-link{background:transparent;border-color:var(--line);font-size:14px}.gene-note{font-size:calc(13px * var(--ui-scale));color:var(--muted);line-height:1.6;margin:3px 0 16px}.gene{display:grid;grid-template-columns:88px minmax(35px,1fr) 27px 41px;align-items:center;gap:8px;min-height:44px;border-radius:8px;padding:4px 5px;font-size:calc(13px * var(--ui-scale));cursor:pointer}.gene.focused{background:#6b756032;outline:1px solid #b7b17b40}.gene b{font:13px var(--mono);font-weight:400;text-align:right}.gene .change{font:12px var(--mono);color:var(--gold);text-align:right}.gene .change.unchanged{color:#81938d}.track{height:7px;background:#3c5653;border-radius:9px;display:block;position:relative}.track .fill{display:block;height:100%;border-radius:9px}.track .mark{position:absolute;width:2px;height:13px;top:-3px;background:var(--gold);border-radius:2px}.gene-meaning{border:1px solid var(--line);border-radius:10px;padding:12px;margin:15px 0 8px;font-size:14px;line-height:1.65;color:var(--muted)}.anatomy-details{font-size:13px}.anatomy-details p{line-height:1.7;color:var(--muted)}.lineage-note{border-left:2px solid #ccb98761;padding:10px 12px;font-size:14px;line-height:1.75;margin:12px 0}.pair-labels{display:flex;justify-content:space-around;color:var(--muted);font-size:12px;text-align:center;gap:12px}#familyCanvas{height:150px;width:100%;margin:5px 0}.sheet-grip,.expand-inspector{display:none}body.inspector-open .viewport{right:calc(var(--pane) + 27px + var(--right))}
+/* Sheets: the experiment is paused while a notebook is open. */
+.dialog-back{display:none;position:absolute;inset:0;z-index:80;background:#061819ad;padding:calc(22px + var(--top)) calc(22px + var(--right)) calc(22px + var(--bottom)) calc(22px + var(--left));align-items:center;justify-content:center}.dialog-back.open{display:flex}.dialog{background:#1c3234;border:1px solid #b4cbb54d;border-radius:24px;padding:23px;width:660px;max-width:100%;max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 25px 90px #0007;scrollbar-width:thin;scrollbar-color:#6a8076 transparent}.dialog .dialog-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:8px}.dialog .dialog-top h2{margin:4px 0 12px}.dialog-top>.icon{flex-shrink:0}.dialog>p{font-size:calc(15px * var(--ui-scale));color:#c6d3c8}.dialog>.panel-head{margin-bottom:8px}.dialog>.panel-head .icon{position:relative;top:-4px}.dialog h3{margin-top:18px}.dialog .tabs{padding:0 0 12px;margin:0 0 16px}.setting{padding:16px 0;border-bottom:1px solid var(--line)}.setting:last-child{border:0}.setting>label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px}.setting output{color:var(--gold);font-family:var(--mono);font-size:14px}.setting p,.setting-note{color:var(--muted);font-size:calc(13px * var(--ui-scale));line-height:1.65;margin:8px 0}.setting h3{margin:2px 0 12px}.setting .stack{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:14px 0}.setting input[type=text],.setting select{width:100%}.setting>button{margin-top:6px}.setting summary{font-size:15px;min-height:44px;display:list-item;line-height:1.6;padding:10px 4px;cursor:pointer}.setting[open] summary{margin-bottom:8px}summary{cursor:pointer;min-height:44px;padding:12px 0}details p{color:var(--muted);font-size:14px}details h3{font-size:15px;letter-spacing:.3px}.save-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#28413d}.save-card h3{font:23px Georgia,serif;margin:7px 0}.save-card>p{font-size:14px;color:var(--muted)}.food-key{display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--muted)}.food-key>span{display:flex;gap:10px;align-items:center}.food-amber,.food-violet{width:13px;height:13px;flex-shrink:0;display:inline-block;border:1px solid #c7a977;border-radius:50%;background:#a98c5388}.food-violet{background:#a0759d88;border-color:#c9a4c2;box-shadow:inset 0 0 0 3px var(--panel)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#112a2d;padding:13px;border-radius:8px;color:var(--muted);font:12px/1.7 var(--mono)}.event-log{max-height:170px;overflow:auto;color:var(--muted);font:12px/1.75 var(--mono)}.guide-steps{display:grid;gap:10px;margin:20px 0}.guide-steps>div{background:#29403e60;border:1px solid var(--line);border-radius:13px;padding:14px 17px}.guide-steps b{color:var(--gold);font-size:16px;font-weight:500}.guide-steps p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.65}.confirm-dialog{width:470px}.dialog .layout-buttons{display:flex;flex-wrap:wrap;gap:8px}.dialog .layout-buttons button{flex:1;min-width:100px}.trait-dialog{width:790px}.study-panel{background:#26403e5c;border:1px solid var(--line);padding:14px;border-radius:15px;margin:20px 0 12px}.study-eyebrow{font:11px/1.5 var(--mono);letter-spacing:1px;color:var(--muted)}#gooStrategyCanvas,#inheritanceCanvas{height:160px;width:100%}.strategy-labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}.strategy-labels>div{display:flex;flex-direction:column;gap:5px}.strategy-labels strong{font-weight:500;font-size:15px}.strategy-labels span{font-size:12px;color:var(--muted);line-height:1.5}.trait-explainer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:13px;color:var(--muted);line-height:1.65}.trait-explainer b{color:var(--text);font-weight:500}.study-caption,.comparison-note{font-size:13px!important;color:var(--muted);line-height:1.7}.comparison-labels{display:flex;justify-content:space-around;gap:10px;font:12px var(--mono);color:var(--muted);text-align:center}.comparison-note{padding:12px;border-left:2px solid #cfbf886d}.evolution-dialog{width:880px}.evolution-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}.evolution-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:13px;gap:7px;background:#28403d}.evolution-heading{display:flex;gap:8px;justify-content:space-between;align-items:center;font-size:16px}.evolution-heading strong{font-weight:500}.evolution-heading span{color:var(--gold);font:13px var(--mono)}.evolution-card canvas{height:124px;width:100%}.evolution-card>b{font-weight:400;font-size:13px}.evolution-card>span{font-size:12px;color:var(--muted);line-height:1.4}.history-panel{padding:14px;background:#132c2d78;border:1px solid var(--line);border-radius:15px;margin:12px 0 18px}#populationChart{width:100%;height:115px;margin-top:10px}.history-panel h3{margin:0;font-size:15px}.history-panel>p{font-size:13px;line-height:1.5;margin-bottom:0}.study-rules{color:var(--muted)}
+/* Boot belongs to plain HTML so failure is visible before the app initializes. */
+#bootCover{position:absolute;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:30px;background:#112628}#bootCover>div{max-width:560px;color:var(--muted)}#bootCover h1,#bootCover h2{color:var(--text);font:42px Georgia,serif}#bootCover p{line-height:1.7;font-size:15px}#bootError{font:13px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#e0b8a0}#bootCover a{color:var(--gold)}#bootCover button{margin:5px}#bootCover .boot-actions{display:flex;gap:8px;flex-wrap:wrap}noscript{line-height:1.6;color:#e8c98f}
+/* Touch laptops / iPad portrait use the same controls, not a shrunken desktop. */
+@media(max-width:1000px){:root{--pane:346px}.world-status{gap:7px}#runStatus{display:none}.view-heading #habitatLabel{display:none}.view-buttons{right:10px;top:8px}.view-buttons #fullscreenBtn{display:none}.inspector-head{padding:14px 12px 10px}.inspector-head h2{font-size:28px}.inspector-scroll{padding:0 14px 16px}.specimen-view{height:215px}.gene{grid-template-columns:78px minmax(25px,1fr) 24px 40px;gap:6px}.species-card{min-width:0}.census-strip{gap:6px}}
+@media(max-width:700px){:root{--header:58px;--census:82px;--dock:81px}.world-status{justify-content:flex-end;font-size:12px}#appHeader{padding:calc(var(--top) + 6px) calc(10px + var(--right)) 6px calc(14px + var(--left));gap:10px}.brand{gap:8px}.brand .logo{display:none}.wordmark{font-size:25px;letter-spacing:3px}.subtitle{font-size:10px;letter-spacing:.6px;margin-top:4px}.header-actions{gap:0}.header-actions #helpBtn{display:none}.nav-button{padding:7px;gap:5px;font-size:12px;min-width:44px}.nav-button>span:first-child{font-size:20px}.census-strip{padding:7px calc(10px + var(--right)) 8px calc(10px + var(--left));gap:5px}.species-card{grid-template-columns:33px auto;grid-template-rows:25px 20px;gap:1px 3px;padding:6px;min-height:64px;max-width:200px}.species-card canvas{width:33px;height:38px;grid-row:1/3}.species-name{font-size:12px;line-height:1}.species-card strong{grid-row:2;grid-column:2;font-size:17px;text-align:left;align-self:start}.species-gen{display:none}.view-heading{left:12px;top:21px;font-size:11px}.view-buttons{gap:0;top:5px;right:5px}.view-buttons button{font-size:12px;padding:7px;min-width:44px;background:#162b2ccc}.view-buttons .icon{font-size:18px}.view-buttons #fillBtn{display:none}.first-hint{padding-left:12px;font-size:12px;bottom:6px;gap:5px}.first-hint>span{display:none}.paused-banner{top:54px}.notice{top:55px;font-size:13px;padding:10px 13px}.control-dock{height:60px;bottom:calc(10px + var(--bottom));gap:5px;padding:4px 5px;border-radius:17px;width:calc(100% - 20px - var(--left) - var(--right));max-width:380px;justify-content:center}.dock-tool{flex-direction:column;gap:1px;min-width:52px;min-height:50px;padding:4px 9px;font-size:12px}.dock-tool .tool-icon{font-size:22px}.dock-rule{margin:0 2px}.tool-group{gap:2px}.play-toggle{width:46px;min-width:44px}.speed-control select{width:62px;min-width:56px;padding-left:7px;padding-right:2px;font-size:16px}.tool-tray{bottom:calc(82px + var(--bottom));padding:13px;width:calc(100% - 20px)}.add-grid{gap:5px;margin-top:12px}.add-grid canvas{width:58px;height:60px}.add-grid b{font-size:13px}.add-grid span{font-size:11px}.action-ribbon{bottom:calc(81px + var(--bottom));display:grid;grid-template-columns:1fr auto auto;gap:5px;width:calc(100% - 20px);max-width:380px;padding:9px}.action-ribbon>span{grid-column:1/4;font-size:13px;max-width:none}.action-ribbon #cancelTool{grid-column:3;grid-row:2}.action-ribbon #repeatTool{justify-self:start}.action-ribbon #quickUndo{grid-column:2}.inspector{top:auto;bottom:calc(var(--dock) + var(--bottom));left:10px;right:10px;width:auto;max-width:none;max-height:calc(var(--app-h) - var(--header) - var(--top) - var(--dock) - var(--bottom) - 12px);border-radius:22px;box-shadow:0 -12px 60px #041c1c66}.inspector-head{padding:5px 13px 10px}.inspector-head h2{font-size:27px}.inspector-head .eyebrow{font-size:10px}.inspector-head p{font-size:11px}.tabs{padding:0 11px 7px}.tabs button{font-size:14px}.sheet-grip{display:flex;width:100%;min-height:21px;height:21px;border:0;border-radius:0;background:transparent!important;align-items:center;justify-content:center;padding:4px;touch-action:none;flex-shrink:0}.sheet-grip i{display:block;width:36px;height:4px;border-radius:3px;background:#78948b66}.inspector-scroll{padding:0 14px 13px}.specimen-view{height:158px}.hero-caption{padding:0 0 6px;font-size:11px;gap:6px}.hero-caption #specimenAge{display:none}.state{font-size:11px;padding:4px 7px}.specimen-hero{margin-bottom:4px}.vitals{margin:3px 0 6px;gap:8px}.vital{min-width:70px;flex-direction:row;gap:7px}.vital-track{width:39px;height:39px}.vital-track:before{inset:3px}.vital-track b{font-size:11px}.vital>span{font-size:11px}.inspector:not(.expanded) [data-inspector-page=life] .readiness,.inspector:not(.expanded) [data-inspector-page=life] .color-key,.inspector:not(.expanded) #seeGenesBtn{display:none}.inspector:not(.expanded) .inspector-scroll{overflow:hidden}.inspector:not(.expanded) .specimen-hero{display:grid;grid-template-columns:1fr 120px;align-items:center;gap:0;margin:0}.inspector:not(.expanded) .specimen-view{height:124px}.inspector:not(.expanded) .hero-caption{flex-direction:column;text-align:center;line-height:1.5}.inspector:not(.expanded) .portrait-expand{top:2px;right:-6px}.expand-inspector{display:block;border:0;border-radius:0;border-top:1px solid var(--line);min-height:38px;padding:8px;font-size:13px;background:#2b423df0;color:#d6d9c1;flex-shrink:0}.inspector.expanded{height:calc(var(--app-h) - var(--header) - var(--top) - var(--dock) - var(--bottom) - 12px)}.inspector.expanded .vital{flex-direction:column}.inspector.expanded .vital-track{width:55px;height:55px}.inspector.expanded .vital-track b{font-size:13px}.inspector.expanded .vital>span{font-size:12px}.inspector.expanded .vitals{margin-bottom:14px}.inspector.expanded .specimen-view{height:190px}.inspector.expanded .hero-caption{margin-bottom:10px}.inspector.expanded[data-tab=genes] .specimen-view{height:130px}.inspector.expanded[data-tab=family] .specimen-hero{display:none}body.inspector-open .viewport{right:0}.dialog-back{padding:calc(var(--top) + 9px) calc(var(--right) + 8px) calc(var(--bottom) + 9px) calc(var(--left) + 8px);align-items:flex-end}.dialog{width:100%;padding:18px;border-radius:23px;max-height:100%;font-size:15px}.dialog h2{font-size:27px}.dialog>.dialog-top{gap:10px}.dialog .tabs{position:sticky;top:-18px;background:#1c3234;z-index:2;padding-top:8px}.dialog .dialog-top{margin-bottom:4px}.dialog .button-grid button{font-size:14px;padding:10px}.setting>label{font-size:15px}.trait-explainer{grid-template-columns:1fr;gap:9px}.strategy-labels strong{font-size:13px}.strategy-labels span{font-size:11px}.study-panel{padding:11px 8px}.comparison-labels{font-size:11px}.evolution-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:15px}.evolution-card{padding:12px}.evolution-card canvas{height:112px}.evolution-card>span{font-size:12px}.history-panel .subtle{display:none}.dialog .layout-buttons button{font-size:14px}.confirm-dialog{align-self:center}.guide-steps{gap:9px}.guide-steps>div{padding:12px}#bootCover{padding:22px}}
+/* Landscape phone: keep the field wide and the inspector off to one side. */
+@media(max-height:530px) and (min-width:701px){:root{--header:54px;--census:0px;--dock:74px;--pane:310px}.census-strip{display:none}#appHeader{padding-top:calc(5px + var(--top));padding-bottom:5px}.wordmark{font-size:24px}.subtitle{display:none}.inspector{top:calc(var(--header) + var(--top) + 5px);bottom:8px;right:calc(8px + var(--right));border-radius:14px}.inspector-head{padding:10px}.inspector-head h2{font-size:23px}.inspector-head .eyebrow{font-size:10px}.inspector-head p{display:none}.tabs{padding-bottom:5px}.specimen-view{height:140px}.control-dock{bottom:calc(7px + var(--bottom));height:58px;left:calc((100% - var(--right) - var(--left))/2 + var(--left))}body.inspector-open .control-dock{left:calc((100% - var(--pane) - 27px)/2);max-width:calc(100% - var(--pane) - 44px);gap:4px}.dock-tool{min-width:54px;gap:4px;font-size:12px;padding:9px 7px}.view-buttons #fullscreenBtn{display:none}.world-status{font-size:12px}.first-hint{display:none}.dialog-back{padding:calc(8px + var(--top)) calc(12px + var(--right)) calc(8px + var(--bottom)) calc(12px + var(--left))}.dialog{border-radius:18px}.inspector-scroll{padding:0 12px 12px}}
+@media(max-width:360px){#appHeader{gap:5px}.header-actions .nav-button>span:last-child{display:none}.header-actions .nav-button{min-width:44px}.census-strip{gap:3px;padding-left:6px;padding-right:6px}.species-card{padding:4px;grid-template-columns:28px auto;column-gap:2px}.species-card canvas{width:28px;height:35px}.species-name{font-size:11px}.species-card strong{font-size:16px}.dock-tool{min-width:49px;padding-left:7px;padding-right:7px}.control-dock{gap:3px}.inspector-head{gap:4px}.inspector-head h2{font-size:24px}.follow-toggle{min-width:51px;font-size:12px}.vital{gap:4px}.vital>span{font-size:10px}.button-grid{gap:6px}.gene{grid-template-columns:75px minmax(23px,1fr) 23px 37px;gap:5px}.dialog{padding:15px}.dialog .tabs{top:-15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+body{position:fixed;inset:0}.viewport{transition:none}
+
+#specimen{cursor:zoom-in}.portrait-dialog{width:650px}#specimenFull{width:100%;height:420px;max-height:55vh;background:radial-gradient(ellipse,#3a5c4b69,transparent 72%);border-radius:18px}.portrait-meta{font-size:14px;text-align:center;color:var(--muted);line-height:1.6}.portrait-dialog h2{color:var(--mixo)}
+@media(max-width:700px){.view-buttons #fillBtn{display:inline-flex;align-items:center;justify-content:center}.inspector:not(.expanded) .specimen-view{height:144px}.inspector.expanded[data-tab=life] .specimen-view{height:215px}#specimenFull{height:320px;max-height:48vh}}
+</style></head><body data-view="field"><div class="boot-cover" id="bootCover"><div class="boot-card"><div class="eyebrow">Living lineages · v0.5</div><h1>PETRI</h1><p id="bootStatus">Starting the living field…</p><p class="boot-small">This needs a webpage that runs JavaScript. A file-preview pane may display HTML without running the simulation. On iPhone / iPad, use a hosted page in Safari.</p><pre id="bootError"></pre><div class="boot-actions"><button id="bootRetry" onclick="location.reload()">Retry</button><button id="bootSafe" onclick="location.hash='safe';location.reload()">Restart in safe mode</button></div><noscript><p>JavaScript is disabled in this viewer. Open the app as an executing webpage, not as a file preview.</p></noscript></div></div><header id="appHeader"><div class="brand"><div aria-hidden="true" class="logo"><i></i></div><div><span class="wordmark">PETRI</span><span class="subtitle">Living lineages</span></div></div><div class="world-status"><span class="live-dot"></span><span id="timeCompact">00:00</span><span id="runStatus">living pond</span></div><nav aria-label="Field navigation" class="header-actions"><button class="nav-button" id="evolutionBtn"><span aria-hidden="true">⌘</span><span>Evolution</span></button><button aria-label="How to play" class="icon quiet" id="helpBtn">?</button><button class="nav-button" id="settingsBtn"><span aria-hidden="true">☰</span><span>Menu</span></button></nav></header><nav aria-label="Select a living specimen by species" class="census-strip" id="censusStrip"><button aria-label="Inspect a living Goo" class="species-card" data-species="0"><canvas aria-hidden="true" data-avatar="0" id="avatar0"></canvas><span class="species-name">Goo</span><strong id="pop0">—</strong><span class="species-gen" id="shortGen0">G0</span></button><button aria-label="Inspect a living Hairy" class="species-card" data-species="1"><canvas aria-hidden="true" data-avatar="1" id="avatar1"></canvas><span class="species-name">Hairy</span><strong id="pop1">—</strong><span class="species-gen" id="shortGen1">G0</span></button><button aria-label="Inspect a living Shelly" class="species-card" data-species="2"><canvas aria-hidden="true" data-avatar="2" id="avatar2"></canvas><span class="species-name">Shelly</span><strong id="pop2">—</strong><span class="species-gen" id="shortGen2">G0</span></button><button aria-label="Inspect a living Mixo" class="species-card" data-species="3"><canvas aria-hidden="true" data-avatar="3" id="avatar3"></canvas><span class="species-name">Mixo</span><strong id="pop3">—</strong><span class="species-gen" id="shortGen3">G0</span></button></nav><main aria-label="Living ecosystem" class="viewport" id="viewport"><canvas aria-label="Petri dish. Drag to pan, pinch to zoom, tap a cell to inspect it." id="dish" tabindex="0"></canvas><div class="view-heading"><span id="habitatLabel">Living pond</span><span id="zoomLabel">1×</span></div><div aria-label="Camera" class="view-buttons" role="group"><button aria-label="Zoom out" class="icon" id="zoomOut">−</button><button id="fitBtn">Fit</button><button id="fillBtn">Fill</button><button aria-label="Zoom in" class="icon" id="zoomIn">+</button><button aria-label="Hide controls" class="icon" id="fieldHide">◱</button><button aria-label="Request full screen" class="icon" id="fullscreenBtn">⛶</button></div><div aria-live="polite" class="notice" id="notice" role="status"></div><div class="paused-banner" id="pausedBanner">Paused</div><div class="empty-note hidden" id="emptyNote"><h2>A quiet dish.</h2><p>This population is extinct. Add a founder or start another habitat. Nothing is secretly respawned.</p><button id="emptyAdd">Add a founder</button></div><div class="first-hint" id="firstHint"><span>Meet a cell.</span> Tap to inspect · drag to explore · pinch to zoom <button aria-label="Dismiss tip" class="icon quiet" id="dismissHint">×</button></div><div aria-hidden="true" class="selection-echo hidden" id="selectionEcho"></div></main><aside aria-label="Organism inspector" class="inspector" data-tab="life" id="inspector">
+<button aria-label="Expand specimen panel" class="sheet-grip" id="sheetGrip"><i></i></button>
+<div class="inspector-head"><div><span class="eyebrow" id="specimenId">SPECIMEN</span><h2 id="speciesName">Meet a cell.</h2><p id="speciesRole">Tap any living creature.</p></div><button aria-pressed="false" class="follow-toggle" id="followBtn">Follow</button><button aria-label="Close specimen panel" class="icon quiet" id="closeInspector">×</button></div>
+<div aria-label="Specimen sections" class="tabs specimen-tabs" role="tablist"><button aria-selected="true" data-inspector-tab="life" role="tab">Life</button><button aria-selected="false" data-inspector-tab="genes" role="tab">Genes</button><button aria-selected="false" data-inspector-tab="family" role="tab">Family</button></div>
+<div class="inspector-scroll" id="inspectorScroll">
+<div class="specimen-hero"><div class="specimen-view"><canvas aria-label="Large procedural drawing of the selected organism" id="specimen"></canvas><button aria-label="Enlarge this organism" class="portrait-expand" id="portraitBtn">↗</button></div><div class="hero-caption"><span class="state" id="behavior">Observing</span><span id="lineageId">Lineage</span><span id="specimenAge"></span></div></div>
+<section data-inspector-page="life"><div class="vitals"><div class="vital"><div class="vital-track" id="bodyGauge" style="--tone:#b2cdab;--level:0%"><b id="bodyValue">—</b></div><span>Body</span><i hidden="" id="bodyBar"></i></div><div class="vital"><div class="vital-track" id="energyGauge" style="--tone:#dbc795;--level:0%"><b id="energyValue">—</b></div><span>Reserves</span><i hidden="" id="energyBar"></i></div><div class="vital"><div class="vital-track" id="gutGauge" style="--tone:#aac3d7;--level:0%"><b id="gutValue">—</b></div><span>Digestion</span><i hidden="" id="gutBar"></i></div></div><p class="readiness" id="readiness"></p><div aria-label="Tap a colored body part to understand its inherited trait" class="color-key" id="colorKey"></div><button class="wide gene-link" id="seeGenesBtn">Read this anatomy →</button></section>
+<section data-inspector-page="genes" hidden=""><p class="gene-note">Colored bars: this cell. Gold marks: its parent. Differences are inherited gene points, not temporary injury.</p><div id="genes"></div><div class="gene-meaning" id="geneMeaning">Tap a trait for its meaning.</div><details class="anatomy-details"><summary>Growth &amp; physical measurements</summary><p id="traitReadout"></p></details><button class="wide" id="compareBtn">Enlarge parent comparison ↗</button></section>
+<section data-inspector-page="family" hidden=""><canvas aria-label="Recorded parent genome and current genome at equal maturity and scale" id="familyCanvas"></canvas><div class="pair-labels"><span id="familyParent">Parent</span><span id="familyCurrent">This cell</span></div><p class="small-note">Both healthy and mature, at the same physical scale. Parent is a recorded genome, not necessarily alive.</p><div class="lineage-note" id="lineageNote"></div><div class="button-grid"><button id="descendantBtn">Next relative</button><button id="nextEvolvedBtn">Newest of this species</button></div><button aria-pressed="false" class="wide" id="autoLineageBtn">Follow descendants: off</button></section>
+</div><button class="expand-inspector" id="expandInspector">More detail ↑</button></aside><footer class="control-dock" id="controlDock"><div aria-label="Interaction mode" class="tool-group" role="group"><button class="dock-tool active" data-tool="inspect" id="watchTool"><span aria-hidden="true" class="tool-icon">◎</span><span>Watch</span></button><button aria-controls="addTray" aria-expanded="false" class="dock-tool" id="addTool"><span aria-hidden="true" class="tool-icon">⊕</span><span>Add</span></button><button class="dock-tool" data-tool="radiate" id="mutateTool"><span aria-hidden="true" class="tool-icon">✳</span><span>Mutate</span></button></div><span class="dock-rule"></span><button aria-label="Pause simulation" class="play-toggle" id="fieldPause">Ⅱ</button><label class="speed-control"><span class="sr-only">Simulation speed</span><select aria-label="Simulation speed" id="fieldSpeed"><option value="1">1×</option><option selected="" value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label><span class="pacing-note" hidden="" id="pacingNote">Device-limited</span></footer>
+<div class="tool-tray" hidden="" id="addTray"><div class="panel-head"><div><span class="eyebrow">Introduce a founder</span><h3>Who joins the dish?</h3></div><button aria-label="Close add palette" class="icon quiet" id="closeAdd">×</button></div><div class="add-grid"><button data-tool="0"><canvas aria-hidden="true" data-avatar="0" id="addAvatar0"></canvas><b>Goo</b><span>Producer</span></button><button data-tool="1"><canvas aria-hidden="true" data-avatar="1" id="addAvatar1"></canvas><b>Hairy</b><span>Solitary hunter</span></button><button data-tool="2"><canvas aria-hidden="true" data-avatar="2" id="addAvatar2"></canvas><b>Shelly</b><span>Armored grazer</span></button><button data-tool="3"><canvas aria-hidden="true" data-avatar="3" id="addAvatar3"></canvas><b>Mixo</b><span>Omnivore</span></button></div></div><div class="action-ribbon" hidden="" id="actionRibbon"><span id="actionText"></span><button aria-pressed="false" id="repeatTool">Repeat: off</button><button disabled="" id="quickUndo">Undo</button><button aria-label="Cancel tool" class="icon quiet" id="cancelTool">×</button></div><button aria-label="Show controls" class="reveal-ui" id="revealUI">◎ Controls</button><div aria-labelledby="helpTitle" aria-modal="true" class="dialog-back" id="helpDialog" role="dialog"><div class="dialog"><div class="panel-head"><span class="eyebrow">Field guide / Living lineages</span><button aria-label="Close field guide" class="icon quiet" data-close="">×</button></div><h2 id="helpTitle">A little world. A living history.</h2><p>This is an ecological toy, not a competitive game. Four original species share a fixed habitat. They forage, fight, heal, reproduce, mutate, and leave food behind when they die.</p><div class="guide-steps"><div><b>01 · Watch</b><p>Drag the dish. Pinch or scroll to get close. The four portraits above the field select a living creature.</p></div><div><b>02 · Meet a cell</b><p>Tap its body. Life shows its condition; Genes explains the colored anatomy; Family compares parent and descendant.</p></div><div><b>03 · Change its future</b><p>Add a founder, or pulse a patch with radiation. Mutations change real inherited traits. Repeated radiation can kill.</p></div></div>
+<button data-close="" style="margin-top:16px;width:100%">Return to the field</button><details><summary>The complete ecology &amp; controls</summary><h3>ONE GENOME. TWO EXPRESSIONS.</h3><p>Every daughter inherits a copy of its parent’s genes. Mutations change real abilities and visible anatomy. Larger bodies cost more to maintain; armor trades mobility for protection; stronger attacks cost reserves; fast reproduction trades against lifespan. Goo now pays for defense with slower growth and budding. Functional genes color distinct body parts: yellowish Goo budding lobes signal faster reproduction; darker blue defensive lobes signal stronger armor. Markings remain a separate neutral lineage marker; they no longer recolor the body.</p><p>Inspect a cell. Its gold gene ticks show the parent at birth. Watch the next generation, or use <b>Mutate</b> to irradiate a local patch. A pulse changes genomes and injures tissue; repeated pulses can kill. Surviving cells pass the altered genes to their offspring.</p>
+<p>The <b>Trait key</b> shows labeled reference genotypes and a parent/descendant comparison at equal maturity and health. <b>Goo strategies</b> seeds a deliberately varied founder population; its colors are not evidence of evolution until descendants actually inherit and change them.</p><h3>THE FOUR ORIGINALS</h3><p><b style="color:var(--goo)">Goo</b> turns light and local nutrients into new tissue. Grazers leave depleted patches to regrow.<br/><b style="color:var(--hairy)">Hairy</b> pursues prey, attacks through its forward spines, then feeds. It is solitary: quarry is exclusive, rivals repel or briefly contest, and wounded losers retreat. Newborns disperse instead of fighting. Rival strikes do not grant food.<br/><b style="color:var(--shelly)">Shelly</b> grazes behind six plates. Nearby allies can confront a predator, but injury still requires contact.<br/><b style="color:var(--mixo)">Mixo</b> chooses plants, carrion or Hairy/Shelly detritus according to inherited diet and risk. Its nucleus runs from cool herbivore through ochre recycler to warm carnivore.</p>
+<h3>SPECIALISTS &amp; OPPORTUNISTS</h3><p>Shelly’s plate investment gives a wider protective range. Mixo’s inherited diet changes digestive efficiency, not just food preference: herbivorous lineages use plant food better, carnivorous ones use meat better, and intermediate diets excel at edible detritus. Generalists cannot be best at everything.</p><h3>ANIMAL EVOLUTION &amp; RECYCLING</h3><p>Every birth can alter independently inherited traits, including the visible anatomy of Hairy, Shelly and Mixo. The Evolution census shows generations and births separately for each species. Amber pellets from Hairy and Shelly are food for Mixo; violet Mixo residues are not edible to any Mixo. They slowly decompose into mineral nutrients used by Goo. There is no automatic species rescue.</p><h3>GOO VARIATION</h3><p>In this version, Goo’s expressed genes mutate more frequently and take wider steps, with occasional larger changes. Yellow fertility, blue defense, green uptake, adult size and family markings remain independently inherited. Strong defense slows growth; high fertility shortens budding intervals. These are continuous traits, not locked morph classes.</p><h3>LIVING COVER</h3><p>Dense Goo colonies are useful shelter, not just food. Fertile, lightly defended Goo disperse their offspring farther, recolonizing depleted areas; defensive colonies stay more local. Hairy moves more slowly through them; longer spines incur greater drag. There is no invulnerability or species quota: attacks still require ordinary contact, and hunters remain fast in open medium.</p><h3>GROWTH &amp; RENEWAL</h3><p>Light supplies Goo’s energy; mineral nutrients are spent on building new tissue, not merely collecting light. Division splits existing tissue and reserves; it does not rejuvenate the parent or mint food. Lifespans are finite, and their variation spreads out generational turnover. Crowded colonies defer reproduction; the safety ceiling is not a food-web target.</p><h3>FIELD CONTROLS</h3><p>Click or tap with the current tool. Drag to pan; scroll or pinch to zoom. <kbd>Space</kbd> pauses. <kbd>I</kbd> inspects. <kbd>R</kbd> selects radiation. <kbd>1</kbd>–<kbd>4</kbd> place species. <kbd>F</kbd> follows the selected cell. <kbd>H</kbd> hides/shows controls. <kbd>X</kbd> requests full screen. <kbd>Esc</kbd> reveals controls and returns to inspect. Fit shows the entire habitat.</p><p>Replay restarts the same seed. Lab contains live parameters, diagnostic views, and full-state save/load. Speed changes ticks per second of viewing, never the rules. Resizing changes only the camera. A hidden tab pauses rather than secretly simulating.</p>
+<h3>OPENING ON IPHONE / IPAD</h3><p>This is executable HTML, not an image. A preview that does not run JavaScript cannot run the simulation. Use the hosted website in Safari, or a browser environment that executes local HTML. A persistent startup message means the engine did not start; a detailed error means it started but failed. Safe renderer disables the sprite cache. Browser diagnostics can be copied from Lab.</p><h3>WHAT THIS VERSION DOES NOT CLAIM</h3><p>Species roles are authored; mutations vary traits within them, not into brand-new species. This is not a validated biological model or a bonded-tissue simulator. Extinction and population swings are possible. There is no hidden rescue or automatic repopulation. The 800-organism safety ceiling is reported if reached.</p></details></div></div><div aria-labelledby="labTitle" aria-modal="true" class="dialog-back" id="labDialog" role="dialog"><div class="dialog menu-dialog"><div class="dialog-top"><div><span class="eyebrow">Your field notebook</span><h2 id="labTitle">Make yourself at home.</h2></div><button aria-label="Close menu" class="icon quiet" data-close="">×</button></div>
+<div aria-label="Notebook sections" class="tabs menu-tabs" role="tablist"><button aria-selected="true" data-menu-tab="view" role="tab">View</button><button aria-selected="false" data-menu-tab="experiment" role="tab">Experiment</button><button aria-selected="false" data-menu-tab="runs" role="tab">Your runs</button></div>
+<section data-menu-page="view">
+<div class="setting"><label for="uiScaleParam">Text &amp; controls<output id="uiScaleLabel">100%</output></label><input id="uiScaleParam" max="1.3" min="1" step=".05" type="range" value="1"/><p>Larger type, never a different ecosystem.</p></div>
+<div class="setting"><h3>A little more space</h3><div class="button-grid"><button data-layout="field">Show controls</button><button data-layout="cinema">Just the dish</button><button id="labFullscreen">Full screen</button><button id="homeScreenBtn">iPhone / iPad setup</button></div></div>
+<div class="setting"><h3>Look beneath the illustration</h3><div class="button-grid"><button aria-pressed="false" id="nutrientBtn">Nutrient field</button><button aria-pressed="false" id="diagnosticBtn">Physics view</button><button aria-pressed="false" id="detailBtn">Simple drawing</button><button id="labTraitBtn">Anatomy color key</button></div></div>
+<details class="setting"><summary>Rendering &amp; browser diagnostics</summary><p>The compatibility renderer uses live Canvas paths rather than the sprite atlas. It never changes the ecology.</p><div class="button-grid"><button id="safeRenderBtn">Compatibility renderer</button><button id="normalRenderBtn">Normal renderer</button><button id="diagnosticsBtn">Show diagnostics</button><button id="copyDiagnostics">Copy diagnostics</button></div><pre class="hidden" id="browserDiagnostics"></pre></details>
+</section>
+<section data-menu-page="experiment" hidden=""><p class="setting-note">These controls change the experiment. Your current genomes remain intact.</p><div class="setting"><label for="mutationParam">All mutations<output id="mutationLabel">1.0×</output></label><input id="mutationParam" max="3" min="0" step=".1" type="range" value="1"/><p>Overall multiplier. Zero preserves genes without new mutation.</p></div><div class="setting"><label for="gooVariationParam">Goo variation<output id="gooVariationLabel">1.0×</output></label><input id="gooVariationParam" max="3" min="0" step=".1" type="range" value="1"/><p>Larger or smaller hereditary steps for Goo only.</p></div><div class="setting"><label for="animalVariationParam">Animal variation<output id="animalVariationLabel">1.0×</output></label><input id="animalVariationParam" max="3" min="0" step=".1" type="range" value="1"/><p>Inherited variation for Hairy, Shelly and Mixo.</p></div><div class="setting"><label for="lightParam">Available light<output id="lightLabel">1.0×</output></label><input id="lightParam" max="2" min="0" step=".1" type="range" value="1"/><p>Changes the energy entering the food web.</p></div><div class="setting"><label for="metabolismParam">Metabolic demand<output id="metabolismLabel">1.0×</output></label><input id="metabolismParam" max="2" min=".3" step=".1" type="range" value="1"/><p>Changes the reserve cost of living.</p></div>
+<details class="setting"><summary>New habitat / exact seed</summary><label class="stack">Habitat<select id="labPreset"></select></label><label class="stack">Starting seed<input autocapitalize="off" id="labSeed" maxlength="50" spellcheck="false" type="text"/></label><button id="labReplay">Restart this seed…</button><button class="quiet" id="newSeedBtn">New random seed…</button><p>Restart replaces the current dish. A confirmation protects against an accidental tap.</p></details>
+<details class="setting"><summary>Food web, rules &amp; outcomes</summary><div class="food-key"><span><i class="food-amber"></i>Hairy / Shelly waste: food for Mixo</span><span><i class="food-violet"></i>Mixo waste: minerals only</span></div><p>No Mixo eats any Mixo’s waste. Hairys remain solitary competitors. Every species inherits functional traits.</p><button id="upgradeRulesBtn">v0.4 rules active</button><p class="data-text" id="outcomeText"></p><div id="warningList"></div><div class="event-log" id="logList"></div></details>
+</section>
+<section data-menu-page="runs" hidden="">
+<div class="save-card"><span class="eyebrow">On this device</span><h3>Pick up where you left off.</h3><p id="checkpointStatus">Checking local recovery…</p><div class="button-grid"><button id="checkpointNow">Save recovery point</button><button id="restoreRecovery">Resume recovery point…</button></div><p class="small-note">Local recovery is best effort, not a backup. Export important lineages before clearing browser data.</p></div>
+<div class="setting"><h3>Take your world with you</h3><div class="button-grid"><button id="labSave">Export / share run</button><button id="labLoad">Import run</button></div><p>Full genomes, ancestry, food, nutrients, pending attacks and random state. Old saves keep their original ecology.</p></div>
+<div class="setting"><h3>Explore a different future</h3><div class="button-grid"><button id="branchBtn">Branch future</button><button disabled="" id="undoBtn">Undo last intervention</button></div><p>Branch preserves this instant, then seeds a different future. Undo also rewinds the elapsed time since the intervention.</p></div>
+<details class="setting"><summary>Exact replay information</summary><p class="data-text" id="hashText"></p><p>View v0.5 · Ecology v0.4 unchanged. Screen size, drawing quality, and the interface do not enter the simulation.</p></details>
+<button class="wide" id="labEvolutionBtn">Open the evolution album</button>
+</section></div></div><div aria-labelledby="phenotypeTitle" aria-modal="true" class="dialog-back" id="phenotypeDialog" role="dialog"><div class="dialog trait-dialog">
+<div class="panel-head"><span class="eyebrow">A field guide to inherited color</span><button aria-label="Close trait key" class="icon quiet" data-close="">×</button></div>
+<h2 id="phenotypeTitle">Read the organism.</h2>
+<p>Colors belong to <b>functional genes</b>, not just a cosmetic palette. Each Goo has three independently colored lobes: fertility, defense, and uptake.</p>
+<div class="study-panel">
+<div class="study-eyebrow">GOO · REFERENCE GENOTYPES</div>
+<canvas aria-label="Three reference Goos, from yellow fast-reproducing to blue heavily defended" id="gooStrategyCanvas"></canvas>
+<div class="strategy-labels" id="gooStrategyLabels">
+<div><strong>Fast grower</strong><span class="strategy-stats"></span><span class="strategy-rates"></span></div>
+<div><strong>Mixed investment</strong><span class="strategy-stats"></span><span class="strategy-rates"></span></div>
+<div><strong>Armored grower</strong><span class="strategy-stats"></span><span class="strategy-rates"></span></div>
+</div>
+</div>
+<div class="trait-explainer"><span><b>Yellow budding lobe / nucleus</b><br/>Higher fertility; shorter reproduction interval.</span><span><b>Deep blue defensive lobe / rim</b><br/>Stronger protection; slower tissue investment.</span><span><b>Green chloroplast lobe</b><br/>Uptake efficiency; separate from fertility.</span></div>
+<p class="study-caption">These are deliberately chosen reference genomes, not claimed evolutionary results. All have the same body-size gene, maturity, reserves, and health. Actual births still require sufficient food, space, tissue, and low stress.</p>
+<div class="study-panel inheritance-panel">
+<div class="study-eyebrow">SELECTED LINEAGE · GENOME COMPARISON</div>
+<canvas aria-label="Parent and descendant genomes rendered at equal health and maturity" id="inheritanceCanvas"></canvas>
+<div class="comparison-labels"><span id="priorGenomeLabel">PARENT</span><span id="currentGenomeLabel">DESCENDANT</span></div>
+</div>
+<p class="comparison-note" id="comparisonNote"></p>
+<p class="study-caption">Both portraits show healthy, mature anatomy at one shared physical scale. This separates inherited color and adult-size differences from hunger, injury, and juvenile growth.</p>
+<p class="study-caption" id="studyRules"></p>
+<p class="study-caption"><b>Try Habitat → Goo strategies</b> for deliberately varied founders. Descendants inherit independent gene copies and can evolve mixtures of these traits. Markings add family resemblance but never override the functional color code.</p>
+<button data-close="" style="width:100%;margin-top:12px">Return to the field</button>
+</div></div><div aria-labelledby="evolutionTitle" aria-modal="true" class="dialog-back" id="evolutionDialog" role="dialog"><div class="dialog evolution-dialog">
+<div class="panel-head"><span class="eyebrow">Four evolving populations</span><button aria-label="Close evolution census" class="icon quiet" data-close="">×</button></div>
+<h2 id="evolutionTitle">Evolution you can see.</h2><p>Real living descendants. Tap a portrait to meet one; compare its inherited anatomy in Family.</p>
+<div class="evolution-grid"><button class="evolution-card" data-dismiss-evolution="true" data-evolved="0"><div class="evolution-heading"><strong>Goo</strong><span id="evoGeneration0">G0</span></div><canvas aria-label="Living Goo descendant" id="evoPortrait0"></canvas><b id="evoCounts0"></b><span id="evoDetail0"></span><span id="evoSpread0"></span></button><button class="evolution-card" data-dismiss-evolution="true" data-evolved="1"><div class="evolution-heading"><strong>Hairy</strong><span id="evoGeneration1">G0</span></div><canvas aria-label="Living Hairy descendant" id="evoPortrait1"></canvas><b id="evoCounts1"></b><span id="evoDetail1"></span><span id="evoSpread1"></span></button><button class="evolution-card" data-dismiss-evolution="true" data-evolved="2"><div class="evolution-heading"><strong>Shelly</strong><span id="evoGeneration2">G0</span></div><canvas aria-label="Living Shelly descendant" id="evoPortrait2"></canvas><b id="evoCounts2"></b><span id="evoDetail2"></span><span id="evoSpread2"></span></button><button class="evolution-card" data-dismiss-evolution="true" data-evolved="3"><div class="evolution-heading"><strong>Mixo</strong><span id="evoGeneration3">G0</span></div><canvas aria-label="Living Mixo descendant" id="evoPortrait3"></canvas><b id="evoCounts3"></b><span id="evoDetail3"></span><span id="evoSpread3"></span></button></div><section class="history-panel"><div class="panel-head"><h3>Population history</h3><span class="subtle">One line per species</span></div><canvas aria-label="Population history for all four species" id="populationChart"></canvas><p class="subtle" id="latestEvent"></p></section>
+<p class="setting-note">G = highest generation still alive; record = highest reached in this run. Spread is the mean standard deviation of expressed functional genes, in gene points. It measures standing variation, not biological fitness.</p><div class="readiness" id="evoWarnings"></div><div class="layout-buttons"><button id="censusBranch">Branch future</button><button id="censusSave">Save this state</button><button data-close="">Back to the field</button></div><p class="setting-note">Exact seed + state + interventions replay exactly. A changed seed or small intervention can lead to a different ecological history; identical replays are not made random by your screen.</p>
+</div></div><div aria-labelledby="installTitle" aria-modal="true" class="dialog-back" id="installDialog" role="dialog"><div class="dialog"><div class="dialog-top"><div><span class="eyebrow">Touch first</span><h2 id="installTitle">Your pocket ecosystem.</h2></div><button aria-label="Close mobile setup" class="icon quiet" data-close="">×</button></div><p id="installStatus"></p><div class="guide-steps"><div><b>1 · Open a webpage</b><p>Use a normal Safari web address. An attachment preview that does not run JavaScript cannot run PETRI.</p></div><div><b>2 · Make it an app</b><p>In Safari’s Share menu, choose Add to Home Screen, then Open as Web App when offered. This removes most browser chrome.</p></div><div><b>3 · Keep your lineage</b><p>Recovery points are saved locally when storage is available. Export important runs to Files; storage can be cleared by the device.</p></div></div><p class="setting-note">The supplied web-app folder includes a manifest, icons and an offline cache. Installable offline support requires HTTPS (or localhost). A plain local-network HTTP address runs the game but is not an offline installation.</p><p class="small-note">View v0.5 targets touch Safari. Physical iPhone/iPad testing is still required; a responsive layout alone does not certify compatibility.</p><button class="wide" data-close="">Back to the dish</button></div></div><div aria-labelledby="confirmTitle" aria-modal="true" class="dialog-back" id="confirmDialog" role="dialog"><div class="dialog confirm-dialog"><div class="dialog-top"><h2 id="confirmTitle">Start another dish?</h2><button aria-label="Cancel" class="icon quiet" data-close="">×</button></div><p id="confirmText"></p><div class="button-grid"><button data-close="">Keep this dish</button><button class="primary" id="confirmAction">Continue</button></div></div></div><div aria-labelledby="recoveryTitle" aria-modal="true" class="dialog-back" id="recoveryDialog" role="dialog"><div class="dialog confirm-dialog"><span class="eyebrow">A world is waiting</span><h2 id="recoveryTitle">Welcome back.</h2><p id="recoveryDescription"></p><div class="button-grid"><button class="primary" id="continueRecovery">Continue my dish</button><button data-close="" id="skipRecovery">Start fresh</button></div><p class="small-note">Recovery resumes a stored state; no evolution takes place while the page is away.</p></div></div><input accept="application/json,.json" hidden="" id="loadFile" type="file"/><div aria-hidden="true" hidden="" id="legacyBindings"><span id="totalPop"></span><span id="generation"></span><span id="births"></span><select aria-label="Layout" id="layoutSelect"><option value="workbench">Workbench</option><option value="field">Field</option><option value="cinema">Hide controls</option></select><button id="saveBtn" title="Download full simulation state">Save run</button><button id="loadBtn" title="Restore a saved run">Load</button><button id="traitKeyBtn" title="Read functional trait colors and compare inherited anatomy">Trait key</button><select aria-label="Habitat preset" id="preset"><option value="balanced">Living pond</option><option value="goo_traits">Goo strategies</option><option value="goo_lab">Goo evolution</option><option value="rivals">Hairy rivals</option><option value="bloom">Goo bloom</option><option value="hunters">Predator pressure</option><option value="mixo">Mixo radiation</option><option value="lineages">All four lineages</option><option value="empty">Empty habitat</option></select><input aria-label="Simulation seed" id="seed" maxlength="50" spellcheck="false" type="text" value="petri-09"/><button id="replayBtn" title="Restart this seed">↺ <span class="optional-label">Replay</span></button><button aria-label="Pause simulation" id="pauseBtn" title="Space: pause">Ⅱ</button><span id="fieldBar"></span><button id="fieldMenu" title="Lab, habitat and layouts">☰ <span>Lab</span></button><button id="fieldFit" title="Fit the whole habitat">Fit</button><button id="fieldFill" title="Fill the screen; pan to see the rest">Fill</button><button id="fieldInspector" title="Show selected organism">◎</button><button id="fieldFull" title="Native full screen">⛶</button><button id="fieldHelp" title="Help">?</button><span id="fieldCensus"></span><span id="fieldPop0"></span><span id="fieldGen0"></span><span id="fieldPop1"></span><span id="fieldGen1"></span><span id="fieldPop2"></span><span id="fieldGen2"></span><span id="fieldPop3"></span><span id="fieldGen3"></span><button id="mobileInspector" title="Show specimen inspector">◎</button><span id="hint"></span><span id="popGen0"></span><span id="popGen1"></span><span id="popGen2"></span><span id="popGen3"></span><span id="simTime"></span><span id="seedState"></span><span id="perf"></span></div><div aria-labelledby="specimenFullTitle" aria-modal="true" class="dialog-back" id="specimenDialog" role="dialog"><div class="dialog portrait-dialog"><div class="dialog-top"><div><span class="eyebrow">Under the lens</span><h2 id="specimenFullTitle">A living specimen.</h2></div><button aria-label="Close enlarged specimen" class="icon quiet" data-close="">×</button></div><canvas aria-label="Enlarged live-state anatomy, showing real inherited colors" id="specimenFull"></canvas><div class="portrait-meta" id="specimenFullMeta"></div><p class="small-note">An anatomical close-up, not physical scale. Genes determine its colors; age, reserves and injury affect its present condition.</p><div class="button-grid"><button id="fullGenes">Read its genes</button><button id="fullFamily">Compare with parent</button></div></div></div><script>
+(function(){var ready=false,stage='Starting';window.PetriBoot={
+ ready:function(){ready=true;document.getElementById('bootCover').style.display='none';document.body.setAttribute('data-ready','true');},
+ fail:function(message){var c=document.getElementById('bootCover');c.style.display='flex';document.getElementById('bootStatus').textContent=ready?'The engine stopped. Your last displayed state may still be available.':'The engine could not finish starting.';document.getElementById('bootError').textContent=String(message);},
+ stage:function(name){stage=name;document.getElementById('bootStatus').textContent=name;}
+};window.addEventListener('error',function(e){if(e.message&&e.message.indexOf('ResizeObserver loop')===-1)PetriBoot.fail(e.message+' (line '+e.lineno+')');});window.addEventListener('unhandledrejection',function(e){PetriBoot.fail(e.reason&&e.reason.message||String(e.reason));});setTimeout(function(){if(!ready)document.getElementById('bootStatus').textContent='Startup has not completed. '+stage+'. Try safe mode or open the hosted page in Safari.';},7000);
+})();
+</script><script>
+/* PETRI: Living Lineages — deterministic ecology kernel, v0.4.
+   No DOM, screen coordinates, devicePixelRatio, wall clock, or render randomness.
+   The fixed toroidal habitat advances in exact 1/30-second ticks. */
+(function(root) {
+'use strict';
+const W=1200,H=780,DT=1/30,TAU=Math.PI*2,MAX_CELLS=800;
+const KEYS=['size','speed','armor','attack','sense','uptake','fertility','diet','pigment'];
+const SPECIES=[
+ {name:'Goo',role:'Photosynthetic producer',color:'#85b889',mass:.68,radius:10,speed:0,power:0,metabolic:.065,baseArmor:.08},
+ {name:'Hairy',role:'Solitary predator · territorial rivals',color:'#dda16b',mass:1.18,radius:11,speed:29,power:18,metabolic:.125,baseArmor:.10},
+ {name:'Shelly',role:'Armored grazer · collective defense',color:'#84b9cc',mass:1.02,radius:11,speed:19,power:6,metabolic:.08,baseArmor:.72},
+ {name:'Mixo',role:'Evolving omnivore · scavenger',color:'#ce98b7',mass:.91,radius:10,speed:23,power:10,metabolic:.088,baseArmor:.16}
+];
+const BASE=[
+ [.48,.18,.35,.1,.2,.6,.55,.02,.45],
+ [.54,.66,.3,.69,.64,.49,.36,.97,.50],
+ [.5,.42,.68,.34,.49,.60,.51,.06,.52],
+ [.46,.54,.30,.44,.57,.57,.48,.35,.5]
+];
+const PRESETS={
+ balanced:{label:'Living pond',counts:[180,10,38,26]},
+ bloom:{label:'Goo bloom',counts:[255,7,24,18]},
+ hunters:{label:'Predator pressure',counts:[190,22,47,27]},
+ mixo:{label:'Mixo radiation',counts:[180,5,22,52]},
+ goo_traits:{label:'Goo strategies',counts:[180,10,38,26]},
+ goo_lab:{label:'Goo evolution',counts:[140,0,12,8]},
+ rivals:{label:'Hairy rivals',counts:[180,14,38,26]},
+ lineages:{label:'All four lineages',counts:[180,12,40,30]},
+ empty:{label:'Empty habitat',counts:[0,0,0,0]}
+};
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+function wrap(x,size){return ((x%size)+size)%size;}
+function delta(a,b,size){let d=b-a;return d>size/2?d-size:d< -size/2?d+size:d;}
+function dist(a,b){return Math.hypot(delta(a.x,b.x,W),delta(a.y,b.y,H));}
+function angleDelta(a,b){return Math.atan2(Math.sin(b-a),Math.cos(b-a));}
+function hashString(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+class RNG{
+ constructor(seed){this.state=(seed>>>0)||0x9e3779b9;}
+ next(){let x=this.state;x^=x<<13;x^=x>>>17;x^=x<<5;this.state=x>>>0;return this.state/4294967296;}
+ range(a,b){return a+(b-a)*this.next();}
+ normal(){return (this.next()+this.next()+this.next()+this.next()+this.next()+this.next()-3)*1.41421356237;}
+}
+class Grid {
+ constructor(){this.nx=24;this.ny=16;this.cw=W/this.nx;this.ch=H/this.ny;this.bins=Array.from({length:this.nx*this.ny},()=>[]);}
+ build(items){for(const b of this.bins)b.length=0;for(const p of items)if(!p.dead)this.bins[Math.floor(wrap(p.y,H)/this.ch)*this.nx+Math.floor(wrap(p.x,W)/this.cw)].push(p);}
+ query(x,y,r){let out=[],cx=Math.floor(wrap(x,W)/this.cw),cy=Math.floor(wrap(y,H)/this.ch),rx=Math.ceil(r/this.cw),ry=Math.ceil(r/this.ch),rr=r*r;
+  for(let j=-ry;j<=ry;j++)for(let i=-rx;i<=rx;i++){
+   const bin=this.bins[wrap(cy+j,this.ny)*this.nx+wrap(cx+i,this.nx)];
+   for(const p of bin){const dx=delta(x,p.x,W),dy=delta(y,p.y,H);if(dx*dx+dy*dy<=rr)out.push(p);}
+  }return out;
+ }
+}
+class World {
+ constructor(seed='petri-09',preset='balanced'){
+  this.rulesVersion=4;this.seed=String(seed);this.preset=PRESETS[preset]?preset:'balanced';this.rng=new RNG(hashString(this.seed));this.tick=0;this.nextId=1;this.nextFoodId=1;
+  this.cells=[];this.food=[];this.fx=[];this.log=[];this.history=[];this.founders={};this.grid=new Grid();this.foodGrid=new Grid();this.byId=new Map();this.foodById=new Map();
+  this.fields=new Array(30*20).fill(1);this.lightPhase=this.rng.range(0,TAU);
+  this.params={mutation:1,gooVariation:1,animalVariation:1,light:1,metabolism:1};
+  this.evolution={births:[0,0,0,0],deaths:[0,0,0,0],mutations:[0,0,0,0],maxGeneration:[0,0,0,0],lastBirth:[0,0,0,0],lastCounts:[0,0,0,0]};
+  this.huntClaims=new Map();
+  this.stats={births:0,deaths:0,predation:0,starvation:0,radiation:0,senescence:0,mutations:0,injuries:0,bites:0,capHits:0,disputes:0,rivalHits:0,huntDenials:0};
+  this.inputs=[];
+  let counts=PRESETS[this.preset].counts;
+  for(let type=0;type<4;type++)for(let n=0;n<counts[type];n++){
+   let genes=BASE[type].map((v,i)=>clamp(v+this.rng.normal()*(type===0&&(i===0||i===2||i===5||i===6)?.14:i===7?.09:.095),0,1));
+   if(this.preset==='goo_lab'&&type===0){genes[2]=clamp(.5+(genes[2]-BASE[0][2])*.6,0,1);genes[6]=clamp(.5+(genes[6]-BASE[0][6])*.6,0,1);}
+   if(this.preset==='lineages'){for(const k of [0,1,2,3,5,6])if(type!==0||[0,2,5,6].includes(k))genes[k]=clamp(genes[k]+((n+k)%3-1)*.18,0,1);}
+   if(this.preset==='mixo'&&type===3)genes[7]=(n%3)*.4+.1;
+   // Authored reference founders, not fabricated evolutionary results.
+   if(this.preset==='goo_traits'&&type===0){genes[2]=clamp([.16,.5,.86][n%3]+(genes[2]-BASE[0][2])*.45,0,1);genes[6]=clamp([.88,.52,.20][n%3]+(genes[6]-BASE[0][6])*.45,0,1);}
+   const p=this.makeCell(type,genes,this.rng.range(0,W),this.rng.range(0,H));
+   p.age=this.rng.range(18,65);p.cooldown=this.rng.range(9,34);p.energy=p.eMax*this.rng.range(.5,.85);this.cells.push(p);
+  }
+  if(this.preset==='rivals'){let hs=this.cells.filter(p=>p.type===1);for(let i=0;i<hs.length;i+=2){const a=hs[i],b=hs[i+1];if(!b)break;const x=150+(i/2%4)*260,y=240+Math.floor(i/8)*250;a.x=x;a.y=y;b.x=x+29;b.y=y;a.age=b.age=65;a.energy=a.eMax*.85;b.energy=b.eMax*.85;a.genes[3]=b.genes[3]=.70;this.derive(a);this.derive(b);}}
+  this.evolution.lastCounts=this.counts();this.reindex();this.note('A new habitat. Every birth inherits a real genome.','seed');this.record();
+ }
+ get time(){return this.tick*DT;}
+ makeCell(type,genes,x,y,parent=null,mass=null){
+  let id=this.nextId++,p={id,type,genes:genes.slice(),parentGenes:parent?parent.genes.slice():genes.slice(),lineage:parent?parent.lineage:id,parentId:parent?parent.id:null,generation:parent?parent.generation+1:0,
+   x:wrap(x,W),y:wrap(y,H),vx:0,vy:0,heading:this.rng.range(-Math.PI,Math.PI),age:0,energy:0,gut:0,health:1,mass:1,stress:0,cooldown:25,repairDelay:0,waste:0,
+   target:null,satiated:false,state:'drift',action:null,nextSense:this.tick+(id%6),wander:this.rng.range(-Math.PI,Math.PI),mutationCount:0,lastMutationTick:-99999,lastHitTick:-99999,birthTick:this.tick,fleeUntil:0,threatId:null,dead:false,deathCause:null};
+  if(this.rulesVersion>=3){p.contestUntil=0;p.rivalId=null;p.rivalCooldown=0;p.rivalHits=0;}
+  this.derive(p);p.mass=mass===null?p.targetMass:mass;this.derive(p);p.health=p.hMax;p.energy=p.eMax*.65;
+  if(!parent)this.founders[id]={type,genes:genes.slice()};return p;
+ }
+ adultScale(type,genes){if(this.rulesVersion>=4&&type!==0)return .67+.78*genes[0];return this.rulesVersion>=3&&type===0?.56+.96*genes[0]:.78+.48*genes[0];}
+ derive(p){
+  const s=SPECIES[p.type],g=p.genes,sz=this.adultScale(p.type,g);
+  p.targetMass=s.mass*sz*sz;
+  p.radius=s.radius*Math.sqrt(Math.max(.025,p.mass)/s.mass);
+  p.hMax=58*p.mass*(.85+.3*g[0]);p.eMax=29*p.mass*(this.rulesVersion>=4&&p.type===1?1.35:1);
+  p.topSpeed=s.speed*(.68+.72*g[1])/(1+.18*g[2]+.13*g[0]);
+  if(this.rulesVersion>=4&&p.type!==0)p.topSpeed=s.speed*(.72+.82*g[1])/(1+.30*g[2]+.18*g[0]);
+  p.sense=65+100*g[4];p.armor=s.baseArmor*(.65+.75*g[2]);
+  // Goo's protective tissue is functional, not just a cosmetic blue stain.
+  if(this.rulesVersion>=3&&p.type===0){p.armor=.08+1.55*Math.pow(g[2],1.35);p.hMax*=.88+.35*g[2];}
+  else if(this.rulesVersion>=2&&p.type===0)p.armor+=.75*g[2]*g[2];
+  if(this.rulesVersion>=4&&p.type===2)p.armor=.40+2.0*Math.pow(g[2],1.5);
+  p.power=s.power*(.55+g[3])*(.65+.35*Math.sqrt(p.mass/s.mass));
+  p.reach=(p.type===1?4+7*g[3]:p.type===2?2.5:3.5);
+  p.recovery=(p.type===1?.95:p.type===2?1.10:.85)+.28*g[3];
+ }
+ growthMultiplier(p){
+  if(this.rulesVersion>=4&&p.type!==0)return (.65+1.10*p.genes[6])/(1+.28*p.genes[2]);
+  if(this.rulesVersion>=3&&p.type===0)return (.40+2.2*Math.pow(p.genes[6],1.4))/(1+1.8*Math.pow(p.genes[2],1.4));
+  return this.rulesVersion>=2&&p.type===0?(.66+1.14*p.genes[6])/(1+.7*p.genes[2]):(.7+.6*p.genes[6]);
+ }
+ reproductionPeriod(p){
+  if(this.rulesVersion>=4&&p.type!==0)return (p.type===1?90:26)+(p.type===1?75:30)*(1-p.genes[6]);
+  if(this.rulesVersion>=3&&p.type===0)return (9+50*Math.pow(1-p.genes[6],1.4))*(1+.8*p.genes[2]);
+  const base=(p.type===0?12:p.type===1?80:25)+(p.type===1?45:27)*(1-p.genes[6]);
+  return this.rulesVersion>=2&&p.type===0?base*(1+.5*p.genes[2])/1.175:base;
+ }
+ changeMass(p,m){let fraction=p.health/p.hMax;p.mass=Math.max(.018,m);this.derive(p);p.health=Math.min(p.hMax,p.hMax*fraction);p.energy=Math.min(p.energy,p.eMax);}
+ reindex(){this.byId=new Map(this.cells.map(p=>[p.id,p]));this.foodById=new Map(this.food.map(p=>[p.id,p]));this.grid.build(this.cells);this.foodGrid.build(this.food);}
+ note(text,kind='event'){this.log.unshift({tick:this.tick,text,kind});if(this.log.length>45)this.log.length=45;}
+ effect(kind,x,y,a=0,type=0){this.fx.push({kind,x,y,a,type,tick:this.tick});if(this.fx.length>220)this.fx.shift();}
+ addFood(x,y,amount,kind='detritus',type=0,radius=4,genes=null){if(amount<=.00001)return;
+  this.food.push({id:this.nextFoodId++,x:wrap(x,W),y:wrap(y,H),amount,initial:amount,kind,type,radius,genes:genes?genes.slice():null,heading:this.rng.range(-Math.PI,Math.PI),born:this.tick});
+ }
+ fieldIndex(x,y){return Math.floor(wrap(y,H)/H*20)*30+Math.floor(wrap(x,W)/W*30);}
+ light(x,y){return this.params.light*(.78+.22*Math.sin(x/W*TAU+this.lightPhase)*Math.cos(y/H*TAU+this.lightPhase));}
+ mutate(genes,scale=1,forced=false,type=-1){
+  if(this.rulesVersion>=4&&type>0){
+   const g=genes.slice(),intensity=this.params.mutation*this.params.animalVariation;let count=0;
+   for(let i=0;i<g.length;i++){
+    if(i===7&&type!==3)continue; // no claims of evolving nonfunctional diet genes
+    const chance=(forced?.88:.48)*Math.min(1.5,intensity);
+    if(this.rng.next()<chance){let jump=this.rng.normal()*(forced?.19:.105)*scale*intensity;
+     if(!forced&&this.rng.next()<.09)jump*=2;
+     const v=wrap(g[i]+jump,2);g[i]=v>1?2-v:v;if(Math.abs(g[i]-genes[i])>.0001)count++;
+    }
+   }return {genes:g,count};
+  }
+  // Wider, continuous hereditary steps for Goo; reflection avoids piling alleles at 0/1.
+  // Kept versioned: old saved experiments still consume the same RNG sequence.
+  if(this.rulesVersion>=3&&type===0){
+   const g=genes.slice(),intensity=this.params.mutation*(this.params.gooVariation===undefined?1:this.params.gooVariation);let count=0;
+   for(let i=0;i<g.length;i++){const expressed=[0,2,5,6,8].includes(i);if(this.rulesVersion>=4&&!expressed)continue;
+    const chance=(forced?.88:expressed?.58:.24)*Math.min(1.45,intensity);
+    if(this.rng.next()<chance){let jump=this.rng.normal()*(forced?.23:expressed?.14:.06)*scale*intensity;
+     if(!forced&&this.rng.next()<.12)jump*=2.4;
+     let reflected=wrap(g[i]+jump,2);g[i]=reflected>1?2-reflected:reflected;
+     if(Math.abs(g[i]-genes[i])>.0001)count++;
+    }
+   }return {genes:g,count};
+  }
+  let g=genes.slice(),count=0;for(let i=0;i<g.length;i++){
+  if(this.rng.next()<(forced?.78:.24)*Math.min(2,this.params.mutation)){
+   let jump=this.rng.normal()*(forced?.13:.055)*scale*this.params.mutation;
+   if(!forced&&this.rng.next()<.035)jump*=2.6;
+   g[i]=clamp(g[i]+jump,0,1);if(Math.abs(g[i]-genes[i])>.0001)count++;
+  }
+ }return {genes:g,count};}
+ command(c){
+  if(!c||typeof c!=='object')return;this.inputs.push({...c,tick:this.tick});if(this.inputs.length>2000)this.inputs.shift();
+  if(c.kind==='radiate'){
+   let n=0;for(const p of this.cells){let d=Math.hypot(delta(c.x,p.x,W),delta(c.y,p.y,H));if(d<=65){
+    const m=this.mutate(p.genes,1,true,p.type);let frac=p.health/p.hMax;p.genes=m.genes;this.derive(p);p.health=Math.max(0,frac*p.hMax-p.hMax*(.18+.08*(1-p.genes[2])));p.energy=Math.min(p.energy,p.eMax);p.stress=clamp(p.stress+.5,0,1);p.repairDelay=7;
+    p.mutationCount+=m.count;this.stats.mutations+=m.count;if(this.rulesVersion>=4)this.evolution.mutations[p.type]+=m.count;p.lastMutationTick=this.tick;n++;if(p.health<=0){p.dead=true;p.deathCause='radiation';}
+   }}this.fx.push({kind:'radiation',x:c.x,y:c.y,a:65,type:0,tick:this.tick});this.note(`Radiation pulse: ${n} genomes exposed. Changes are heritable.`,'mutation');this.cleanDeaths();this.reindex();
+  }else if(c.kind==='branch'&&this.rulesVersion>=4){
+   this.rng.state=hashString(String(c.seed)+'|'+this.rng.state+'|'+this.tick)||1;
+   this.note('Forked future randomness; current organisms, genes and nutrients are unchanged.','branch');
+  }else if(c.kind==='place'&&this.cells.length<MAX_CELLS){
+   let type=clamp(Math.floor(c.type),0,3);const g=BASE[type].map(v=>clamp(v+this.rng.normal()*.08,0,1));const p=this.makeCell(type,g,c.x,c.y);p.age=18;this.cells.push(p);this.reindex();this.effect('birth',p.x,p.y,0,type);
+  }else if(c.kind==='param'&&['mutation','light','metabolism',...(this.rulesVersion>=3?['gooVariation']:[]),...(this.rulesVersion>=4?['animalVariation']:[])].includes(c.name))this.params[c.name]=clamp(Number(c.value)||0,0,3);
+ }
+ // Claims are transient, derived from live intentions each tick and not an invisible rescue.
+ // They forbid two Hairys from pursuing/striking the same quarry, not other species' attacks.
+ claimKey(p){return p&&p.target&&['hunt','food'].includes(p.target.kind)?p.target.kind+':'+p.target.id:null;}
+ rebuildClaims(){
+  this.huntClaims=new Map();if(this.rulesVersion<3)return;
+  for(const p of this.cells){if(p.dead||p.type!==1)continue;const key=this.claimKey(p),q=this.targetObj(p);
+   if(!key||!q||q.dead||(q.type===1&&(this.rulesVersion<4||p.target.kind!=='food')))continue;const old=this.huntClaims.get(key);
+   if(!old||dist(p,q)<dist(old,q)-.000001||(Math.abs(dist(p,q)-dist(old,q))<.000001&&p.id<old.id))this.huntClaims.set(key,p);
+  }
+ }
+ yieldTo(p,q,seconds=4){
+  if(!q)return;p.action=null;p.target={id:q.id,kind:'flee'};p.threatId=q.id;p.fleeUntil=Math.max(p.fleeUntil,this.tick+Math.round(seconds/DT));p.state='yield';
+  p.contestUntil=0;p.rivalId=null;p.rivalCooldown=this.tick+Math.round(6/DT);
+ }
+ strength(p){return Math.max(.05,p.health/p.hMax)*Math.sqrt(p.mass)*(.70+.60*p.genes[3])*(.65+.35*p.energy/p.eMax);}
+ releaseClaim(p){for(const [k,owner] of this.huntClaims)if(owner.id===p.id)this.huntClaims.delete(k);}
+ reserveClaim(p){
+  if(this.rulesVersion<3||p.type!==1)return;this.releaseClaim(p);
+  const key=this.claimKey(p),q=this.targetObj(p);if(!key||!q||(q.type===1&&(this.rulesVersion<4||p.target.kind!=='food')))return;
+  const owner=this.huntClaims.get(key);if(owner&&owner.id!==p.id){this.stats.huntDenials++;this.yieldTo(p,owner);}else this.huntClaims.set(key,p);
+ }
+ enforceClaims(){
+  if(this.rulesVersion<3)return;this.rebuildClaims();
+  for(const p of this.cells){if(p.type!==1||p.dead)continue;const key=this.claimKey(p),owner=key&&this.huntClaims.get(key);
+   if(owner&&owner.id!==p.id){this.stats.huntDenials++;this.yieldTo(p,owner);}
+  }
+ }
+ solitary(p,near){
+  if(this.rulesVersion<3||p.type!==1)return false;
+  if(p.fleeUntil>this.tick&&p.threatId){const q=this.byId.get(p.threatId);if(q&&!q.dead&&dist(p,q)<170){p.target={id:q.id,kind:'flee'};p.state=q.type===1?'yield':'flee';p.action=null;return true;}}
+  const active=p.rivalId&&this.byId.get(p.rivalId);
+  if(p.contestUntil>this.tick&&active&&!active.dead){
+   if(p.health/p.hMax<.58||p.stress>.74||p.rivalHits>=2||active.state==='yield'||active.state==='flee'){
+    this.yieldTo(p,active,3);return true;
+   }
+   p.target={id:active.id,kind:'rival'};p.state='contest';return true;
+  }
+  if(p.rivalId){const q=active;p.rivalId=null;p.contestUntil=0;p.rivalCooldown=this.tick+180;p.action=null;if(q&&!q.dead){this.yieldTo(p,q,3);return true;}}
+  const rivals=near.filter(q=>q.type===1).sort((a,b)=>dist(p,a)-dist(p,b)||a.id-b.id),q=rivals[0];
+  if(!q)return false;const d=dist(p,q);if(d>74)return false;
+  // Recently born relatives disperse rather than being stabbed on the birth tick.
+  if(p.age<24||q.age<24){if(d<p.radius+q.radius+24){p.target={id:q.id,kind:'avoid'};p.state='disperse';p.action=null;return true;}return false;}
+  if(p.rivalCooldown>this.tick||q.rivalCooldown>this.tick||p.health/p.hMax<.60||p.energy/p.eMax<.20||p.stress>.72||this.strength(p)<this.strength(q)*.76){
+   p.target={id:q.id,kind:'avoid'};p.state='territorial';p.action=null;return true;
+  }
+  if(q.rivalId&&q.rivalId!==p.id&&q.contestUntil>this.tick){p.target={id:q.id,kind:'avoid'};p.state='territorial';p.action=null;return true;}
+  if(d<p.radius+q.radius+19){
+   p.rivalId=q.id;p.contestUntil=this.tick+75;p.rivalHits=0;p.action=null;p.target={id:q.id,kind:'rival'};p.state='contest';
+   this.releaseClaim(p);
+   if(q.state!=='yield'&&q.state!=='flee'&&q.health/q.hMax>.60){
+    q.rivalId=p.id;q.contestUntil=this.tick+75;q.rivalHits=0;q.action=null;q.target={id:p.id,kind:'rival'};q.state='contest';this.releaseClaim(q);
+   }
+   this.stats.disputes++;if(this.tick%60<6)this.note('Hairy rivals contest the hunting ground. No pack bonus.','rival');
+   return true;
+  }
+  // The dominant animal may keep hunting; the subordinate gives way. Making
+  // BOTH rivals abandon nearby food caused mutually enforced starvation.
+  if(this.rulesVersion>=4&&this.strength(p)>=this.strength(q))return false;
+  // Territorial spacing, not flocking: step away before hunting elsewhere.
+  p.target={id:q.id,kind:'avoid'};p.state='territorial';p.action=null;return true;
+ }
+ sense(p){
+  if(p.type===0){p.state='photosynthesize';return;}
+  const near=this.grid.query(p.x,p.y,p.sense).filter(q=>q!==p&&!q.dead);
+  if(this.solitary(p,near))return;
+  const e=p.energy/p.eMax,h=p.health/p.hMax,g=p.genes;
+  const threats=near.filter(q=>q.type===1||(q.type===3&&q.genes[7]>.65&&q.state==='hunt'));
+  const closestThreat=threats.sort((a,b)=>dist(p,a)-dist(p,b))[0];
+  let target=null,best=-Infinity;
+  const offer=(obj,kind,score)=>{if(this.rulesVersion>=3&&p.type===1){const owner=this.huntClaims.get(kind+':'+obj.id);if(owner&&owner.id!==p.id)return;}if(score>best){best=score;target={id:obj.id,kind};}};
+  const retreat=q=>{p.target={id:q.id,kind:'flee'};p.threatId=q.id;p.state='flee';p.stress=clamp(p.stress+.08,0,1);};
+  if(p.type===2&&closestThreat&&dist(p,closestThreat)<82){
+   const allies=near.filter(q=>q.type===2&&dist(q,closestThreat)<70&&q.health/q.hMax>.35).length+1;
+   if(allies>=4&&h>.42&&e>.15&&(closestThreat.state==='hunt'||dist(p,closestThreat)<32)){p.target={id:closestThreat.id,kind:'defend'};p.state='mob';p.threatId=closestThreat.id;return;}
+   if(dist(p,closestThreat)<58){retreat(closestThreat);return;}
+  }
+  if(p.type===3&&closestThreat&&dist(p,closestThreat)<62&& (h<.6||p.mass<closestThreat.mass*1.2||e>.3)){retreat(closestThreat);return;}
+  if(p.fleeUntil>this.tick&&p.threatId){const q=this.byId.get(p.threatId);if(q&&dist(p,q)<130){retreat(q);return;}}
+  if(p.type===1){
+   const mobs=near.filter(q=>q.type===2&&q.state==='mob'&&dist(p,q)<62);
+   if(mobs.length>=3&&(h<.68||p.stress>.75)){retreat(mobs[0]);return;}
+  }
+  const provisioned=this.rulesVersion>=4?(p.energy+p.gut)/p.eMax:e;
+  if(provisioned>.88)p.satiated=true;if(provisioned<.55)p.satiated=false;
+  if(this.rulesVersion>=4&&p.gut>p.eMax*.28*.86){p.target=null;p.action=null;p.state='digest';return;}
+  const hunger=clamp(1-e,0,1);if(p.satiated){p.target=null;if(this.rulesVersion>=4)p.action=null;p.state=h<.92?'repair':'digest';return;}
+  for(const f of this.foodGrid.query(p.x,p.y,p.sense)){
+   if(f.amount<=0||!this.canConsume(p,f))continue;let preference=0;
+   if(p.type===1)preference=f.kind==='meat'?2.3:0;
+   else if(p.type===2)preference=f.kind==='plant'?1.2:0;
+   else {
+    let d=g[7];preference=f.kind==='meat'?.55+1.9*d:f.kind==='plant'?1.65*(1-d)+.10:.7+1.15*(1-Math.abs(d-.5)*2);
+   }
+   if(preference>0)offer(f,'food',preference*(.5+hunger)*Math.min(1,f.amount*8)/(dist(p,f)+18));
+  }
+  for(const q of near){
+   let d=dist(p,q),value=0,risk=1,kind='hunt';
+   if(p.type===2){if(q.type!==0||q.mass<q.targetMass*.63)continue;value=1.7;kind='graze';}
+   else if(p.type===1){
+    if(q.type===0)continue;
+    if(q.type===1){if(this.rulesVersion>=3)continue;if(e>.2||g[3]<.78||q.health/q.hMax>.48)continue;value=.45;risk=2.2;}
+    else {value=q.type===3?1.2:1.3;risk=1+q.armor*.8;}
+    const escort=near.filter(a=>a.type===2&&dist(a,q)<43).length;risk+=Math.max(0,escort-2)*.3;
+   }else {
+    if(q.type===3)continue;
+    if(q.type===0){if(q.mass<q.targetMass*.63)continue;value=1.45*(1-g[7])+.12;kind='graze';}
+    else {if(g[7]<.4)continue;value=(g[7]-.3)*1.3;risk=1.4+q.armor+(q.type===1?1.8:0);if(q.type===1&&q.health/q.hMax>.5)risk*=2;}
+   }
+   if(this.rulesVersion>=4&&q.type!==0)value*=clamp(q.mass/p.mass,.1,1.5);
+   if(q.type!==0){risk*=.7+.6*(q.health/q.hMax);risk*=Math.max(.7,q.mass/p.mass);if(h<.55)risk*=2;}
+   offer(q,kind,value*(.3+hunger)/((d+20)*risk));
+  }
+  p.target=target;p.state=target?target.kind:(h<.9&&e>.45?'repair':'wander');
+  if(!target)p.wander+=this.rng.range(-.75,.75);
+ }
+ targetObj(p){return p.target?(p.target.kind==='food'?this.foodById:this.byId).get(p.target.id):null;}
+ physiology(p){
+  const s=SPECIES[p.type],g=p.genes;p.age+=DT;p.cooldown-=DT;p.repairDelay=Math.max(0,p.repairDelay-DT);p.stress=Math.max(0,p.stress-.048*DT);
+  const moving=Math.min(1.8,Math.hypot(p.vx,p.vy)/(p.topSpeed||1));
+  let basal=s.metabolic*p.mass*(this.rulesVersion>=3&&p.type===0?.88+.30*g[2]+.12*g[5]:.86+.24*g[1]+.12*g[2]+.1*g[3]+.12*g[4]+.1*g[5]);
+  if(this.rulesVersion>=4&&p.type!==0)basal*=.90+.22*g[1]*g[1]+.22*g[2]*g[2]+.16*g[3]*g[3]+.12*g[4]*g[4]+.20*g[6]*g[6];
+  if(this.rulesVersion>=4&&p.type===1)basal*=.64;
+  p.energy-=DT*this.params.metabolism*(basal+.032*p.mass*moving*moving);
+  if(p.gut>0){const digest=Math.min(p.gut,(.28+.52*g[5])*p.mass*DT,(p.eMax-p.energy));p.gut-=digest;p.energy+=digest;}
+  if(p.type===0){
+   const fi=this.fieldIndex(p.x,p.y),light=this.light(p.x,p.y),f=this.fields[fi];
+   const crowd=this.grid.query(p.x,p.y,42).filter(q=>q.type===0).length;
+   const efficiency=(.65+.55*g[5])/(1+.16*Math.max(0,crowd-3));
+   let gain=(this.rulesVersion>=4?1.12:1.20)*p.mass*light*efficiency*(this.rulesVersion>=4?(.7+.3*f):f)*DT;
+   // Minerals build tissue; sunlight supplies metabolic fuel. Do not deplete the
+   // mineral bed merely for collecting light (the old coupling starved every patch).
+   if(this.rulesVersion<4)this.fields[fi]=Math.max(0,f-gain*.12);p.energy=Math.min(p.eMax,p.energy+gain);
+  }
+  const lifespan=((p.type===0?165:245)+100*(1-g[6])+40*g[0])*(this.rulesVersion>=4?1.40+.24*((hashString(String(p.lineage)+':'+p.id)%1000)/1000):1);
+  if(p.age>lifespan){p.health-=p.hMax*.038*DT;p.repairDelay=2;if(p.health<=0)p.deathCause='senescence';}
+  if(p.energy<=0){p.energy=0;p.health-=p.hMax*.017*DT;p.stress=Math.min(1,p.stress+.07*DT);if(p.health<=0)p.deathCause='starvation';}
+  else if(p.health<p.hMax&&p.repairDelay<=0&&p.energy>p.eMax*.38&&p.stress<.7){
+   let repair=Math.min(p.hMax-p.health,p.hMax*.012*DT*(.7+.5*g[5]));p.health+=repair;p.energy-=repair*.19;
+  }
+  if(p.mass<p.targetMass&&p.energy>p.eMax*.52&&p.health>p.hMax*.58){
+   let growth=Math.min(p.targetMass-p.mass,p.targetMass*(p.type===0?.028:this.rulesVersion>=4?.026:.018)*DT*this.growthMultiplier(p));
+   if(this.rulesVersion>=4&&p.type===0){const fi=this.fieldIndex(p.x,p.y);growth=Math.min(growth*this.fields[fi],this.fields[fi]/3);this.fields[fi]=Math.max(0,this.fields[fi]-growth*3);}
+   p.energy-=growth*(this.rulesVersion>=4?32:15);this.changeMass(p,p.mass+growth);
+  }
+  p.energy=clamp(p.energy,0,p.eMax);p.gut=Math.max(0,p.gut);
+  if(p.health<=0||p.mass<(this.rulesVersion>=4?.07*p.targetMass:.10*SPECIES[p.type].mass)){p.dead=true;p.deathCause=p.deathCause||'predation';}
+ }
+ habitatDrag(p){
+  if(this.rulesVersion<4||p.type!==1)return 1;
+  // Sticky producer colonies are visible habitat, not a hidden prey shield.
+  // Long hunting spines are effective in open medium but snag in crowded Goo.
+  const cover=this.grid.query(p.x,p.y,44).filter(q=>q.type===0&&!q.dead).length;
+  return 1/(1+.12*Math.min(5,Math.max(0,cover-1))*(.55+p.genes[3]));
+ }
+ steer(p){
+  if(p.type===0){p.vx=0;p.vy=0;return;}
+  let q=this.targetObj(p),desired=p.wander,pace=.27;
+  if(q&&!q.dead&&q.amount!==0){
+   let dx=delta(p.x,q.x,W),dy=delta(p.y,q.y,H);desired=Math.atan2(dy,dx);let d=Math.hypot(dx,dy);
+   if(p.target.kind==='flee'||p.target.kind==='avoid'){desired+=Math.PI;pace=p.target.kind==='avoid'?.85:(this.rulesVersion>=4&&p.type===3?1.52:1.25);}
+   else if(p.target.kind==='defend')pace=.8;
+   else if(p.target.kind==='rival')pace=.72;
+   else if(p.target.kind==='food'){pace=d<p.radius+q.radius+3?.02:.65;}
+   else pace=p.target.kind==='graze'?.68:1;
+  }
+  if(p.state==='digest'||p.state==='repair')pace=.06;
+  const health=p.health/p.hMax;pace*=.72+.28*health;
+  if(p.energy<p.eMax*.08)pace*=.65;
+  if(p.action){const t=(this.tick-p.action.tick)*DT;if(t<.10)pace*=.35;else if(t<.36)pace=1.80;else pace*=.45;}
+  pace*=this.habitatDrag(p);
+  const turn=(2.4+1.8*p.genes[1])*(p.type===2?.8:1);p.heading=wrap(p.heading+clamp(angleDelta(p.heading,desired),-turn*DT,turn*DT)+Math.PI,TAU)-Math.PI;
+  const tx=Math.cos(p.heading)*p.topSpeed*pace,ty=Math.sin(p.heading)*p.topSpeed*pace,k=1-Math.exp(-5*DT);
+  p.vx+=(tx-p.vx)*k;p.vy+=(ty-p.vy)*k;
+  p.x=wrap(p.x+p.vx*DT,W);p.y=wrap(p.y+p.vy*DT,H);
+ }
+ canConsume(p,source,live=false){
+  if(this.rulesVersion<4)return true;
+  if(!p||!source||p.type===0)return false;
+  if(live)return p.type===1?(source.type===2||source.type===3):p.type===2?source.type===0:source.type!==3;
+  if(p.type===1)return source.kind==='meat';
+  if(p.type===2)return source.kind==='plant';
+  // A species-level excretion chemistry, not an ownership/id test.
+  // Unknown origin is rejected as well. Mixo residues are only decomposed into minerals.
+  return source.kind==='plant'||source.kind==='meat'||(source.kind==='detritus'&&(source.type===1||source.type===2));
+ }
+ consume(p,source,quantity,live=false){
+  if(quantity<=0||p.dead||!this.canConsume(p,source,live))return 0;
+  const capacity=Math.max(0,p.eMax*.28-p.gut);
+  let d=p.genes[7],eff=p.type===1?.80:p.type===2?.76:(.52+.25*p.genes[5]);
+  let sourceType=live?(source.type===0?'plant':'meat'):source.kind;
+  if(p.type===3){
+   if(this.rulesVersion>=4)eff*=sourceType==='plant'?(.45+.55*Math.pow(1-d,1.25)):sourceType==='meat'?(.45+.55*Math.pow(d,1.25)):(.55+.45*(1-Math.abs(d-.5)*2));
+   else eff*=sourceType==='plant'?(.78+.22*(1-d)):sourceType==='meat'?(.72+.28*d):(.8+.2*(1-Math.abs(d-.5)*2));
+  }
+  const available=live?Math.max(0,source.mass-.035):source.amount;
+  const n=Math.min(quantity,available,capacity/(32*eff));if(n<=0)return 0;
+  if(live)this.changeMass(source,source.mass-n);else source.amount-=n;
+  p.gut+=n*32*eff;p.waste+=n*(1-eff)*.7;
+  if(p.waste>.03){this.addFood(p.x-Math.cos(p.heading)*p.radius,p.y-Math.sin(p.heading)*p.radius,p.waste,(this.rulesVersion>=4&&p.type===3?'mixo_residue':'detritus'),p.type,3+Math.sqrt(p.waste)*5);p.waste=0;}
+  return n;
+ }
+ attacks(p,hits){
+  if(this.rulesVersion>=4&&p.gut>=p.eMax*.28*.98&&p.target&&!['defend','rival','flee','avoid'].includes(p.target.kind)){p.action=null;p.target=null;p.state='digest';return;}
+  if(this.rulesVersion>=3&&p.type===1){
+   if(p.target&&['avoid','flee'].includes(p.target.kind)){p.action=null;return;}
+   const key=this.claimKey(p),owner=key&&this.huntClaims.get(key);if(owner&&owner.id!==p.id){p.action=null;return;}
+   if(p.action){const victim=this.byId.get(p.action.id);if(victim&&victim.type!==1&&(!p.target||p.target.kind!=='hunt'||p.target.id!==p.action.id)){p.action=null;return;}}
+  }
+  if(p.action){
+   const age=this.tick-p.action.tick;
+   if(age===7&&!p.action.hit){
+    p.action.hit=true;const q=this.byId.get(p.action.id);
+    if(q&&!q.dead){let dx=delta(p.x,q.x,W),dy=delta(p.y,q.y,H),d=Math.hypot(dx,dy),angle=Math.atan2(dy,dx);
+     if(d<=p.radius+q.radius+p.reach+1.0&&Math.abs(angleDelta(p.heading,angle))<1.0){
+      const contactAngle=angleDelta(q.heading,angle+Math.PI);
+      const plate=(q.type===2?(.45+.55*Math.abs(Math.cos(contactAngle*3))):1);
+      const block=q.armor*plate;
+      let damage=p.power/(1+block*2.2);
+      if(q.type===0)damage=q.hMax*.016*(.7+.6*p.genes[5])/(1+q.armor);
+      const rivalry=this.rulesVersion>=3&&p.type===1&&q.type===1;
+      if(rivalry)damage*=.44;
+      hits.push({p,q,damage,angle,rivalry});
+     }
+    }
+   }
+   if(age*DT>=p.recovery+.20)p.action=null;
+   return;
+  }
+  if(!p.target||['flee','avoid'].includes(p.target.kind))return;
+  const q=this.targetObj(p);if(!q||q.dead)return;
+  if(q.type===0&&q.mass<q.targetMass*.56){p.target=null;return;}
+  if(p.target.kind==='food'){
+   if(dist(p,q)<p.radius+q.radius+4){let n=this.consume(p,q,.095*p.mass*DT);if(n>0){p.state='feed';p.repairDelay=Math.max(0,p.repairDelay);if(this.tick%14===p.id%14)this.effect('feed',p.x,p.y,p.heading,p.type);}}
+  }else if((p.energy>p.eMax*.012||(this.rulesVersion>=4&&q.type===0))&&dist(p,q)<p.radius+q.radius+p.reach+2&&Math.abs(angleDelta(p.heading,Math.atan2(delta(p.y,q.y,H),delta(p.x,q.x,W))))<.9){
+   p.action={tick:this.tick,id:q.id,hit:false};p.energy=Math.max(0,p.energy-p.eMax*(q.type===0?.0015:.0055));
+  }
+ }
+ resolveHits(hits){
+  const damageMap=new Map();
+  for(const hit of hits){const {p,q,damage,angle}=hit;damageMap.set(q.id,(damageMap.get(q.id)||0)+damage);
+   if(hit.rivalry){this.stats.rivalHits++;q.rivalHits=(q.rivalHits||0)+1;}else this.stats.bites++;this.stats.injuries++;q.lastHitTick=this.tick;q.repairDelay=6;q.stress=clamp(q.stress+.10+damage/q.hMax*.3,0,1);q.threatId=p.id;
+   if(q.type!==0&&(q.health-damage<q.hMax*.55||q.type===3))q.fleeUntil=this.tick+75;
+   q.vx+=Math.cos(angle)*3;q.vy+=Math.sin(angle)*3;
+   this.effect('bite',wrap(p.x+Math.cos(angle)*p.radius,W),wrap(p.y+Math.sin(angle)*p.radius,H),angle,p.type);
+  }
+  for(const [id,damage] of damageMap){let q=this.byId.get(id);q.health=Math.max(0,q.health-damage);if(q.health===0){q.dead=true;q.deathCause=hits.some(h=>h.q.id===id&&h.rivalry)?'rivalry':'predation';}}
+  // A successful feeding bite removes a bounded amount of actual tissue. Damage itself is not calories.
+  for(const {p,q,rivalry} of hits)if(!rivalry&&!p.dead&&(!p.target||p.target.kind!=='defend'))this.consume(p,q,q.type===0?(this.rulesVersion>=4?.038*Math.sqrt(p.mass/SPECIES[p.type].mass):.027)/(this.rulesVersion>=2?1+.65*q.armor:1):.019,true);
+ }
+ collisions(){
+  for(const p of this.cells){if(p.dead)continue;for(const q of this.grid.query(p.x,p.y,p.radius+25)){
+   if(q.id<=p.id||q.dead||(p.type===0&&q.type===0))continue;
+   let dx=delta(p.x,q.x,W),dy=delta(p.y,q.y,H),d=Math.hypot(dx,dy),want=(p.radius+q.radius)*.88;
+   if(d<want&&d>.000001){let overlap=(want-d)*.40,nx=dx/d,ny=dy/d;
+    const pa=p.type===0?0:q.type===0?1:.5,qa=1-pa;
+    p.x=wrap(p.x-nx*overlap*pa,W);p.y=wrap(p.y-ny*overlap*pa,H);q.x=wrap(q.x+nx*overlap*qa,W);q.y=wrap(q.y+ny*overlap*qa,H);
+   }
+  }}
+ }
+ reproduce(p,babies){
+  if(p.dead||p.cooldown>0||p.age<(p.type===1?(this.rulesVersion>=4?40:60):22)||p.energy<p.eMax*(p.type===0?.62:this.rulesVersion>=4?.80:.76)||p.health<p.hMax*(this.rulesVersion>=4?.74:.80)||p.stress>(this.rulesVersion>=4?.40:.36)||p.mass<p.targetMass*(p.type===0?.68:this.rulesVersion>=4?.93:.97))return;
+  if((this.rulesVersion>=4?(this.birthPopulation===undefined?this.cells.filter(c=>!c.dead).length:this.birthPopulation):this.cells.length)+babies.length>=MAX_CELLS){this.stats.capHits++;p.cooldown=2;return;}
+  // Local space and nutrient competition, not viewport size, limits producer blooms.
+  const neighbors=this.grid.query(p.x,p.y,this.rulesVersion>=4?(p.type===0?92:65):35).filter(q=>q.type===p.type&&!q.dead).length;
+  if((p.type===0&&neighbors>(this.rulesVersion>=4?7:6))||(this.rulesVersion>=4&&p.type!==0&&neighbors>10)){p.cooldown=3;return;}
+  let m=this.mutate(p.genes,1,false,p.type),angle=this.rng.range(0,TAU),childMass=p.mass*.30,gift=p.energy*.24;
+  // Pioneering Goo can recolonize beyond a depleted patch; defensive blue
+  // colonies stay more local. This disperses paid-for tissue, never spawns food.
+  const spread=p.radius*1.8+4+(this.rulesVersion>=4&&p.type===0?12*(1-p.genes[2])+60*p.genes[6]:0);
+  const child=this.makeCell(p.type,m.genes,p.x+Math.cos(angle)*spread,p.y+Math.sin(angle)*spread,p,childMass);
+  const hRatio=p.health/p.hMax;this.changeMass(p,p.mass-childMass);p.energy=Math.max(0,p.energy-gift-p.eMax*(p.type===1?.24:.09));
+  child.energy=Math.min(child.eMax,gift);child.health=child.hMax*hRatio;child.mutationCount=m.count;child.lastMutationTick=m.count?this.tick:-99999;
+  child.cooldown=this.rulesVersion>=4&&child.type===1?this.reproductionPeriod(child):this.rulesVersion>=3&&child.type===0?Math.max(16,this.reproductionPeriod(child)):(22+25*(1-child.genes[6]))*(this.rulesVersion>=2&&child.type===0?(1+.5*child.genes[2])/1.175:1);p.cooldown=this.reproductionPeriod(p);babies.push(child);
+  this.stats.births++;this.stats.mutations+=m.count;
+  if(this.rulesVersion>=4){const ev=this.evolution;ev.births[p.type]++;ev.mutations[p.type]+=m.count;ev.lastBirth[p.type]=this.tick;if(child.generation>ev.maxGeneration[p.type]){ev.maxGeneration[p.type]=child.generation;this.note(`${SPECIES[p.type].name} reaches generation ${child.generation} · ${m.count} inherited trait changes.`,'birth');}}this.effect('birth',child.x,child.y,0,p.type);
+  if(this.rulesVersion<4&&child.generation>this.maxGeneration()){this.note(`${SPECIES[p.type].name} reaches generation ${child.generation} · ${m.count} inherited trait changes.`,'birth');}
+ }
+ cleanDeaths(){
+  const survivors=[];for(const p of this.cells){if(!p.dead){survivors.push(p);continue;}
+   this.stats.deaths++;if(this.rulesVersion>=4)this.evolution.deaths[p.type]++;const cause=p.deathCause||'predation';this.stats[cause]=(this.stats[cause]||0)+1;
+   const amount=Math.max(0,p.mass)+Math.max(0,p.energy+p.gut)/32;
+   this.addFood(p.x,p.y,amount,p.type===0?'plant':'meat',p.type,p.radius,p.genes);this.effect('death',p.x,p.y,p.heading,p.type);
+  }this.cells=survivors;
+ }
+ updateField(){
+  let next=this.fields.slice();for(let y=0;y<20;y++)for(let x=0;x<30;x++){
+   const i=y*30+x,v=this.fields[i];const avg=(this.fields[y*30+wrap(x-1,30)]+this.fields[y*30+wrap(x+1,30)]+this.fields[wrap(y-1,20)*30+x]+this.fields[wrap(y+1,20)*30+x])*.25;
+   next[i]=clamp(v+(this.rulesVersion>=4?.012:.018)*(1-v)+.11*(avg-v),0,1);
+  }this.fields=next;
+  for(const f of this.food){const decay=Math.min(f.amount,(['detritus','mixo_residue'].includes(f.kind)?.002:.004));f.amount-=decay;const i=this.fieldIndex(f.x,f.y);this.fields[i]=Math.min(1,this.fields[i]+decay*.15);}
+  this.food=this.food.filter(f=>f.amount>.001);
+ }
+ step(n=1){for(let iter=0;iter<n;iter++){
+  this.tick++;if(this.tick%30===0)this.updateField();
+  this.reindex();this.rebuildClaims();for(const p of this.cells){this.physiology(p);if(!p.dead&&this.tick>=p.nextSense){this.sense(p);this.reserveClaim(p);p.nextSense=this.tick+6;}if(!p.dead)this.steer(p);}
+  this.grid.build(this.cells);this.collisions();this.enforceClaims();
+  const hits=[];for(const p of this.cells)if(!p.dead&&p.type!==0)this.attacks(p,hits);this.resolveHits(hits);
+  const babies=[];if(this.rulesVersion>=4){this.birthPopulation=this.cells.filter(p=>!p.dead).length;const start=(this.tick*97)%Math.max(1,this.cells.length);for(let j=0;j<this.cells.length;j++)this.reproduce(this.cells[(start+j)%this.cells.length],babies);delete this.birthPopulation;}else for(const p of this.cells)this.reproduce(p,babies);this.cleanDeaths();this.cells.push(...babies);
+  this.fx=this.fx.filter(f=>this.tick-f.tick<(f.kind==='radiation'?105:45));
+  if(this.tick%60===0)this.record();
+  if(this.rulesVersion>=4&&this.tick%900===0)this.checkEcology();
+ }return this;}
+ evolutionCensus(){
+  const out=SPECIES.map((s,type)=>({type,name:s.name,count:0,generation:0,descendants:0,births:this.rulesVersion>=4?this.evolution.births[type]:null,mutations:this.rulesVersion>=4?this.evolution.mutations[type]:null,highestGeneration:this.rulesVersion>=4?this.evolution.maxGeneration[type]:0,mean:KEYS.map(()=>0),sd:KEYS.map(()=>0),lineages:0}));
+  const families=SPECIES.map(()=>new Set());
+  for(const p of this.cells){const o=out[p.type];o.count++;o.generation=Math.max(o.generation,p.generation);o.highestGeneration=Math.max(o.highestGeneration,p.generation);if(p.parentId)o.descendants++;families[p.type].add(p.lineage);p.genes.forEach((g,i)=>o.mean[i]+=g);}
+  for(const o of out){o.lineages=families[o.type].size;if(o.count)o.mean=o.mean.map(v=>v/o.count);}
+  for(const p of this.cells){const o=out[p.type];p.genes.forEach((g,i)=>o.sd[i]+=(g-o.mean[i])**2);}
+  for(const o of out)o.sd=o.sd.map(v=>Math.sqrt(v/Math.max(1,o.count)));
+  return out;
+ }
+ checkEcology(){
+  const c=this.counts(),ev=this.evolution;
+  for(let i=0;i<4;i++){if(ev.lastCounts[i]>0&&c[i]===0)this.note(SPECIES[i].name+' is locally extinct. No hidden repopulation; introduce a founder or replay to intervene.','extinction');ev.lastCounts[i]=c[i];}
+ }
+ ecosystemWarnings(){
+  if(this.rulesVersion<4)return ['Legacy ecological rules. Apply v0.4 to enable the trophic and inheritance changes.'];
+  const c=this.counts(),out=[];
+  if(c.reduce((a,b)=>a+b,0)===0)return ['Empty habitat: place a founder or replay. Nothing respawns secretly.'];
+  if(c[0]===0)out.push('No living producers: stored food is finite. Place Goo to restart photosynthesis.');
+  for(let i=1;i<4;i++){
+   if(c[i]===0)out.push(SPECIES[i].name+' is absent; introduce a founder to restore this role.');
+   else if(this.tick-this.evolution.lastBirth[i]>3600)out.push(SPECIES[i].name+' has had no births for 2 minutes. Inspect reserves, injuries and tissue maturity.');
+  }
+  if(this.cells.length>MAX_CELLS*.90)out.push('Near the safety ceiling. Density may suppress reproduction.');
+  if(!out.length)out.push('No immediate warning. Coexistence is not guaranteed; population cycles and extinctions remain real outcomes.');
+  return out;
+ }
+ maxGeneration(){let n=0;for(const p of this.cells)if(p.generation>n)n=p.generation;return n;}
+ counts(){let c=[0,0,0,0];for(const p of this.cells)c[p.type]++;return c;}
+ record(){this.history.push({tick:this.tick,counts:this.counts()});if(this.history.length>360)this.history.shift();}
+ snapshot(){return {format:'petri-lineages',version:1,seed:this.seed,preset:this.preset,tick:this.tick,rng:this.rng.state,nextId:this.nextId,nextFoodId:this.nextFoodId,cells:this.cells,food:this.food,fields:this.fields,lightPhase:this.lightPhase,params:this.params,stats:this.stats,founders:this.founders,history:this.history,log:this.log,fx:this.fx,inputs:this.inputs,...(this.rulesVersion>=4?{evolution:this.evolution}:{}),...(this.rulesVersion>=2?{rulesVersion:this.rulesVersion}:{})};}
+ fingerprint(){
+  // All evolving simulation state, including RNG, histories and interventions. Not a render hash.
+  return hashString(JSON.stringify(this.snapshot())).toString(16).padStart(8,'0');
+ }
+ upgradeRules(){
+  if(this.rulesVersion>=4)return false;
+  this.rulesVersion=4;this.params.gooVariation=this.params.gooVariation===undefined?1:this.params.gooVariation;this.params.animalVariation=1;
+  this.evolution={births:[0,0,0,0],deaths:[0,0,0,0],mutations:[0,0,0,0],maxGeneration:[0,0,0,0],lastBirth:[this.tick,this.tick,this.tick,this.tick],lastCounts:this.counts()};
+  for(const k of ['disputes','rivalHits','huntDenials'])this.stats[k]=this.stats[k]||0;
+  for(const p of this.cells){
+   const frac=p.health/p.hMax;p.contestUntil=0;p.rivalId=null;p.rivalCooldown=0;p.rivalHits=0;
+   p.action=null;p.target=null;this.derive(p);p.health=clamp(frac,0,1)*p.hMax;p.energy=Math.min(p.energy,p.eMax);p.nextSense=this.tick;
+   this.evolution.maxGeneration[p.type]=Math.max(this.evolution.maxGeneration[p.type],p.generation);
+  }
+  for(const f of this.food)if(f.kind==='detritus'&&f.type===3)f.kind='mixo_residue';
+  this.reindex();this.rebuildClaims();this.note('Applied v0.4 ecology. Genomes/ancestry retained; species counters start at this upgrade.','upgrade');return true;
+ }
+ static restore(data){
+  if(!data||data.format!=='petri-lineages'||data.version!==1||!Array.isArray(data.cells)||data.cells.length>MAX_CELLS||!Array.isArray(data.fields)||data.fields.length!==600)throw new Error('Not a compatible PETRI snapshot.');
+  if(data.rulesVersion!==undefined&&![2,3,4].includes(data.rulesVersion))throw new Error('Unsupported ecology rules version.');
+  const w=new World(String(data.seed),'empty');w.rulesVersion=data.rulesVersion||1;
+  const finite=(v)=>typeof v==='number'&&Number.isFinite(v);
+  if(!finite(data.tick)||data.tick<0||!finite(data.rng)||!Array.isArray(data.food)||data.food.length>15000)throw new Error('Invalid snapshot values.');
+  for(const p of data.cells){if(!p||!Number.isInteger(p.id)||!Number.isInteger(p.type)||p.type<0||p.type>3||!Array.isArray(p.genes)||p.genes.length!==9||!p.genes.every(v=>finite(v)&&v>=0&&v<=1)||![p.x,p.y,p.mass,p.health,p.energy,p.gut,p.age,p.heading,p.vx,p.vy].every(finite)||p.mass<=0)throw new Error('Invalid organism in snapshot.');}
+  for(const f of data.food)if(![f.x,f.y,f.amount,f.radius,f.id,f.born].every(finite)||f.amount<0)throw new Error('Invalid food in snapshot.');
+  if(!data.fields.every(v=>finite(v)&&v>=0&&v<=1))throw new Error('Invalid nutrient field.');
+  if(!data.params||!['mutation','light','metabolism'].every(k=>finite(data.params[k])&&data.params[k]>=0&&data.params[k]<=3))throw new Error('Invalid laboratory parameters.');
+  if(!finite(data.lightPhase)||!Number.isInteger(data.nextId)||!Number.isInteger(data.nextFoodId)||!data.stats||!Object.values(data.stats).every(v=>finite(v)&&v>=0)||!Array.isArray(data.history)||data.history.length>360||!Array.isArray(data.log)||!Array.isArray(data.fx)||!Array.isArray(data.inputs)||!data.founders)throw new Error('Incomplete snapshot.');
+  const ids=new Set();for(const p of data.cells){
+   if(ids.has(p.id)||p.id<=0||p.id>=data.nextId||p.mass>100||!Array.isArray(p.parentGenes)||p.parentGenes.length!==9||!p.parentGenes.every(v=>finite(v)&&v>=0&&v<=1)||![p.radius,p.hMax,p.eMax,p.stress,p.cooldown,p.repairDelay,p.waste,p.wander,p.nextSense,p.generation,p.lineage,p.mutationCount,p.lastMutationTick,p.lastHitTick,p.birthTick,p.fleeUntil].every(finite)||p.hMax<=0||p.eMax<=0||p.radius<=0||p.health<0||p.energy<0||p.gut<0||p.x<0||p.x>=W||p.y<0||p.y>=H)throw new Error('Incomplete organism state.');
+   if(p.action&&(!finite(p.action.tick)||!finite(p.action.id)))throw new Error('Invalid pending attack.');
+   if(p.target&&(!finite(p.target.id)||!['food','flee','defend','graze','hunt',...(w.rulesVersion>=3?['avoid','rival']:[])].includes(p.target.kind)))throw new Error('Invalid target.');ids.add(p.id);
+  }
+  for(const h of data.history)if(!finite(h.tick)||!Array.isArray(h.counts)||h.counts.length!==4||!h.counts.every(v=>finite(v)&&v>=0))throw new Error('Invalid population history.');
+  for(const f of data.fx)if(![f.x,f.y,f.tick].every(finite))throw new Error('Invalid effect.');
+  for(const f of data.food)if(!finite(f.initial)||f.initial<=0)throw new Error('Invalid food reserve.');
+  for(const key of ['preset','tick','nextId','nextFoodId','cells','food','fields','lightPhase','params','stats','founders','history','log','fx','inputs'])if(data[key]!==undefined)w[key]=data[key];
+  if(w.rulesVersion>=3){if(!finite(w.params.gooVariation)||w.params.gooVariation<0||w.params.gooVariation>3)throw new Error('Invalid Goo variation.');for(const p of w.cells)if(![p.contestUntil,p.rivalCooldown,p.rivalHits].every(finite))throw new Error('Invalid rivalry state.');}
+  if(w.rulesVersion>=4){
+   if(!finite(w.params.animalVariation)||w.params.animalVariation<0||w.params.animalVariation>3)throw new Error('Invalid animal variation.');
+   const ev=data.evolution;
+   if(!ev||!['births','deaths','mutations','maxGeneration','lastBirth','lastCounts'].every(k=>Array.isArray(ev[k])&&ev[k].length===4&&ev[k].every(v=>finite(v)&&v>=0)))throw new Error('Invalid evolution census.');
+   for(const f of w.food)if(!['meat','plant','detritus','mixo_residue'].includes(f.kind))throw new Error('Invalid food class.');
+   w.evolution=ev;
+  }
+  w.rng.state=data.rng>>>0;w.reindex();w.rebuildClaims();return w;
+ }
+}
+const api={World,RNG,Grid,SPECIES,KEYS,BASE,PRESETS,W,H,DT,TAU,clamp,wrap,delta,dist,angleDelta,hashString,MAX_CELLS};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PetriCore=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script><script>
+/* PETRI v0.2 — a read-only visual language for functional, inherited traits.
+   No RNG, DOM, organism state, or species-wide cosmetic recoloring.
+   Every part's color is calculated from the named functional gene. */
+(function(root){
+'use strict';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const paint=(h,s,l)=>({h,s,l});
+const css=c=>`hsl(${c.h.toFixed(3)},${c.s.toFixed(3)}%,${c.l.toFixed(3)}%)`;
+function fromGenes(type,g){
+ const size=g[0],pace=g[1],armor=g[2],attack=g[3],sense=g[4],uptake=g[5],fertility=g[6],diet=g[7];
+ const growth=paint(210-155*fertility,43+9*fertility,61+5*fertility);
+ const defense=paint(88+142*armor,37+10*armor,68-29*armor);
+ const assimilation=paint(165-87*uptake,38+13*uptake,59-7*uptake);
+ let body,membrane,nucleus,appendage,organelles=assimilation,lobes=[],parts=[];
+ if(type===0){
+  // Overall strategy is readable at a glance, but the three lobes stay independent.
+  const defensiveBias=clamp(.5+.75*(armor-fertility),0,1);
+  body=paint(58+172*defensiveBias,39+6*uptake,53-14*armor);
+  membrane=defense;nucleus=growth;appendage=growth;
+  lobes=[growth,defense,assimilation];
+  parts=[['Budding lobe + nucleus','Fertility',6,growth,'slate → lime → yellow'],['Defensive lobe + rim','Armor',2,defense,'pale green → deep blue'],['Chloroplast lobe','Uptake',5,assimilation,'teal → leafy green']];
+ }else if(type===1){
+  body=paint(48-35*pace,40,48);membrane=paint(25-28*armor,39,53-20*armor);
+  nucleus=paint(285-220*fertility,39,64);appendage=paint(57-54*attack,48+12*attack,68-14*attack);
+  parts=[['Spines','Attack',3,appendage,'straw → orange → crimson'],['Cytoplasm','Pace',1,body,'ochre → warm coral'],['Membrane','Armor',2,membrane,'copper → dark red'],['Nucleus','Fertility',6,nucleus,'mauve → leaf-gold']];
+ }else if(type===2){
+  body=paint(176+36*pace,32,47);membrane=paint(174+68*armor,36+9*armor,70-31*armor);
+  nucleus=paint(294-226*fertility,38,65);appendage=paint(57-43*attack,46,67-10*attack);
+  parts=[['Six plates','Armor',2,membrane,'mineral cyan → dark indigo'],['Nucleus','Fertility',6,nucleus,'mauve → leaf-gold'],['Chloroplast-like bodies','Uptake',5,assimilation,'teal → leafy green']];
+ }else{
+  body=paint(283+58*pace,36,47);membrane=paint(300-68*armor,33+6*armor,63-25*armor);
+  nucleus=paint(diet<.5?155-220*diet:45-74*(diet-.5),47,63);appendage=paint(60-51*attack,48,66-12*attack);
+  parts=[['Nucleus','Diet',7,nucleus,'green → ochre → coral'],['Membrane','Armor',2,membrane,'mauve → deep blue'],['Food vacuoles','Uptake',5,assimilation,'teal → leafy green'],['Budding ring','Fertility',6,growth,'slate → lime → yellow']];
+ }
+ const sensory=paint(215-38*sense,39,54+17*sense);
+ const geneColors=[body,body,membrane,appendage,sensory,assimilation,type===0||type===3?growth:nucleus,nucleus,paint(42,24,71)];
+ return {body,membrane,nucleus,appendage,organelles,sensory,growth,defense,lobes,parts,geneColors,sizeScale:.78+.48*size};
+}
+const api={fromGenes,css};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PetriPhenotype=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script><script>
+/* PETRI: Living Lineages — procedural Canvas2D illustration + camera + UI.
+   Drawing is read-only: visual variation uses lineage hashes, never the ecology RNG. */
+(function(){
+'use strict';
+const P=PetriPhenotype;
+const C=PetriCore,{World,SPECIES,KEYS,W,H,DT,TAU,clamp,wrap,delta,dist,angleDelta,hashString}=C;
+const $=id=>document.getElementById(id),canvas=$('dish'),ctx=canvas.getContext('2d',{alpha:false}),preview=$('specimen'),pc=preview.getContext('2d');
+if(!ctx)throw new Error('This browser does not provide Canvas 2D.');
+let world=new World('petri-09','balanced'),paused=false,speed=2,tool='inspect',selectedId=null,selectedRef=null,follow=false,diagnostic=false,nutrient=false,lightRender=false;
+let cw=0,ch=0,dpr=1,fit=1,zoom=1,camX=W/2,camY=H/2,lastFrame=0,accumulator=0,lastUI=0,lastPerf=0,frames=0,fps=60,slow=false;
+let stampCache=new Map();
+let atlas=null,atlasCtx=null,atlasNext=0,atlasFree=[],atlasDisabled=location.hash.indexOf('safe')!==-1;
+const ATLAS_TILE=64,ATLAS_COLS=32,ATLAS_SIZE=ATLAS_TILE*ATLAS_COLS;
+let viewMode='field',lastVisibleMode='field',resizeQueued=false,bootReady=false,renderFailures=0,hiddenUI=false;
+let primaryError=null,autoLineage=false,undoState=null,uiScale=1;
+const birthReadiness=(p)=>{if(p.dead)return 'This specimen died. Follow descendants moves to a living relative when possible.';const blocks=[];if(p.age<(p.type===1?(world.rulesVersion>=4?40:60):22))blocks.push('maturing');if(p.mass<p.targetMass*(p.type===0?.68:world.rulesVersion>=4?.93:.97))blocks.push('regrowing tissue');if(p.energy<p.eMax*(p.type===0?.62:world.rulesVersion>=4?.80:.76))blocks.push('building reserves');if(p.health<p.hMax*(world.rulesVersion>=4?.74:.8))blocks.push('healing');if(p.stress>(world.rulesVersion>=4?.4:.36))blocks.push('recovering from stress');if(p.cooldown>0)blocks.push(Math.ceil(p.cooldown)+'s cooldown');if(world.rulesVersion>=4){const n=world.grid.query(p.x,p.y,p.type===0?92:65).filter(q=>q.type===p.type&&!q.dead).length;if(n>(p.type===0?7:10))blocks.push('crowded colony');}return blocks.length?'Before next birth: '+blocks.join(' · '):'Ready to reproduce when local space allows.';};
+const initialTouch=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
+let background=null,pointer=null,toastTimer=null,raf=0,dialogPause=null,lastTouchMoved=false;
+const GENE_NAMES=['Body size','Pace','Armor','Attack','Senses','Uptake','Fertility','Diet','Markings'];
+const geneUI=[];
+const STATE_NAMES={contest:'Rival contest',territorial:'Giving rivals space',yield:'Yielding ground',disperse:'Dispersing',photosynthesize:'Photosynthesis',graze:'Grazing',hunt:'Hunting',defend:'Confronting',mob:'Mobbing',flee:'Fleeing',feed:'Feeding',food:'Foraging',wander:'Searching',digest:'Digesting',repair:'Repairing',drift:'Drifting'};
+function color(h,s,l,a=1){return `hsla(${h},${s}%,${l}%,${a})`;}
+function vrand(seed,n){let h=Math.imul((seed+n*374761393)|0,1274126177);h^=h>>>13;h=Math.imul(h,2246822519);return (h>>>0)/4294967296;}
+function fmtTime(t){return `${Math.floor(t/60).toString().padStart(2,'0')}:${Math.floor(t%60).toString().padStart(2,'0')}`;}
+function circle(g,x,y,r,fill,stroke=null,width=.02){g.beginPath();g.arc(x,y,Math.max(.001,r),0,TAU);if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke();}}
+function ellipse(g,x,y,rx,ry,a,fill,stroke=null,width=.02){g.beginPath();g.ellipse(x,y,Math.max(.001,rx),Math.max(.001,ry),a,0,TAU);if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke();}}
+function smoothPath(g,pts){const n=pts.length;g.beginPath();g.moveTo((pts[n-1][0]+pts[0][0])*.5,(pts[n-1][1]+pts[0][1])*.5);for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];g.quadraticCurveTo(a[0],a[1],(a[0]+b[0])*.5,(a[1]+b[1])*.5);}g.closePath();}
+function bodyPoints(p,t){
+ const g=p.genes,pts=[],seed=p.lineage*107,injury=1-clamp(p.health/p.hMax,0,1),phase=t*.8+vrand(seed,3)*TAU;
+ let feeding=p.state==='feed'||p.state==='graze',attack=p.action?Math.sin(clamp((world.tick-p.action.tick)/11,0,1)*Math.PI):0;
+ for(let i=0;i<18;i++){const a=i/18*TAU;let r=1;
+  if(p.type===0)r=.99+.25*Math.cos(3*a)+.02*Math.sin(phase+a*3)+.03*Math.sin(a*6+phase);
+  else if(p.type===1)r=1+.065*Math.cos(a*4+g[2]*2)+.08*Math.cos(a);
+  else if(p.type===2)r=.96+.06*Math.cos(a*6);
+  else r=1+.12*Math.sin(a*5+g[0]*4)+.045*Math.sin(a*3+phase)+(.10*feeding+.13*attack)*Math.max(0,Math.cos(a));
+  r*=1+(.07+g[8]*.05)*(vrand(seed,i+5)-.5);
+  r-=injury*.17*(.5+.5*Math.cos(a*2+1));
+  if(p.type!==2)r+=.024*Math.sin(phase*1.8+a*3)*(1+p.stress);
+  pts.push([Math.cos(a)*r,Math.sin(a)*r]);
+ }return pts;
+}
+function drawOrganism(g,p,radius,t,detail=1,ghost=false){
+ const gns=p.genes,health=clamp(p.health/p.hMax,0,1),energy=clamp(p.energy/p.eMax,0,1),seed=p.lineage*107;
+ const ph=P.fromGenes(p.type,gns),hue=ph.body.h;
+ const sat=ghost?14:ph.body.s,bright=ghost?23:ph.body.l-5*(1-health);
+ const ink=(c,a=1,lightShift=0)=>color(c.h,ghost?14:c.s,c.l+lightShift,a);
+ g.save();g.scale(radius,radius);g.lineCap='round';g.lineJoin='round';
+ const points=bodyPoints(p,t);
+ if(detail>0){ellipse(g,.08,.16,1.13,1.02,0,'rgba(3,14,16,.32)');}
+ if(p.type===1){
+  const count=8+Math.round(gns[3]*6),reach=p.reach/Math.max(5,p.radius),act=p.action?Math.sin(clamp((world.tick-p.action.tick)/12,0,1)*Math.PI):0;
+  for(let i=0;i<count;i++){
+   let a=i/count*TAU,l=reach*(.6+.4*Math.max(0,Math.cos(a)));l*=.86+.14*act;
+   let swing=Math.sin(t*3+i+seed)*.05*(1-p.stress),bend=.04+.1*gns[1];
+   g.beginPath();g.moveTo(Math.cos(a)*.76,Math.sin(a)*.76);g.quadraticCurveTo(Math.cos(a+swing)*1.13,Math.sin(a+swing)*1.13,Math.cos(a+swing+bend)* (1+l),Math.sin(a+swing+bend)*(1+l));
+   g.strokeStyle=ink(ph.appendage,1,-29);g.lineWidth=.10+.035*gns[3];g.stroke();g.strokeStyle=ink(ph.appendage);g.lineWidth=.038+.025*gns[3];g.stroke();
+   if(detail>1)circle(g,Math.cos(a+swing+bend)*(1+l),Math.sin(a+swing+bend)*(1+l),.033,ink(ph.appendage,1,10));
+  }
+ }
+ smoothPath(g,points);g.fillStyle=color(hue,sat,bright);g.fill();g.strokeStyle=ink(ph.membrane,1,-19);g.lineWidth=.105+.095*gns[2];g.stroke();
+ if(detail===0){
+  if(p.type===0)for(let k=0;k<3;k++){let a=k/3*TAU;ellipse(g,Math.cos(a)*.57,Math.sin(a)*.57,.43,.37,a,ink(ph.lobes[k]));}
+  circle(g,.10,-.05,.30,ink(ph.nucleus));
+  if(p.type===2){g.strokeStyle=ink(ph.membrane,.8);g.lineWidth=.10;g.beginPath();g.arc(0,0,.76,0,TAU);g.stroke();}g.restore();return;
+ }
+ // Tonal masses follow the body silhouette. No giant per-object blurred shadows.
+ g.save();smoothPath(g,points);g.clip();
+ ellipse(g,-.26,-.31,.85,.69,-.42,color(hue+12,24,75,.19));
+ ellipse(g,.38,.61,.95,.58,-.35,color(hue-10,36,17,.40));
+ if(p.type===0){
+  for(let k=0;k<3;k++){
+   let a=k/3*TAU,cx=Math.cos(a)*.58,cy=Math.sin(a)*.58;
+   const lc=ph.lobes[k];
+   ellipse(g,cx,cy,.58,.48,a,ink(lc,.90),ink(lc,.75,-19),.035+(k===1?.04*gns[2]:0));
+   ellipse(g,cx-.07,cy-.08,.36,.23,a,ink(lc,.24,18));
+   for(let j=0;j<(detail>1?5:3);j++){
+    const va=vrand(seed,k*10+j)*TAU,dd=.08+vrand(seed,k*10+j+29)*.26;
+    ellipse(g,cx+Math.cos(va)*dd,cy+Math.sin(va)*dd,.09,.045,va,ink(k===2?ph.organelles:ph.lobes[k],.85,-24),ink(ph.lobes[k],.6,12),.012);
+   }
+  }
+  g.beginPath();g.moveTo(-.55,.39);g.bezierCurveTo(-.24,-.12,.31,.21,.66,-.44);g.strokeStyle=color(hue-2,25,20,.6);g.lineWidth=.05;g.stroke();
+ }else if(p.type===2){
+  for(let i=0;i<6;i++){
+   const a=i/6*TAU,span=.45,inner=.43+gns[2]*.05,outer=1.04;
+   g.beginPath();g.moveTo(Math.cos(a-span)*inner,Math.sin(a-span)*inner);g.quadraticCurveTo(Math.cos(a-span)*outer,Math.sin(a-span)*outer,Math.cos(a)*outer,Math.sin(a)*outer);g.quadraticCurveTo(Math.cos(a+span)*outer,Math.sin(a+span)*outer,Math.cos(a+span)*inner,Math.sin(a+span)*inner);g.closePath();
+   g.fillStyle=ink(ph.membrane,1,(i<3?-4:5)+(i%2)*2);g.fill();g.strokeStyle=ink(ph.membrane,1,-22);g.lineWidth=.045+.07*gns[2];g.stroke();
+   g.beginPath();g.arc(0,0,.83,a-.25,a+.24);g.strokeStyle=ink(ph.membrane,.60,21);g.lineWidth=.029;g.stroke();
+   if(health<.7&&i===1){g.beginPath();g.moveTo(.46,.62);g.lineTo(.35,.84);g.lineTo(.48,.91);g.strokeStyle='#17363d';g.lineWidth=.044;g.stroke();}
+  }
+ }else{
+  for(let j=0;j<(detail>1?11:5);j++){
+   const a=vrand(seed,j+40)*TAU,d=.44+vrand(seed,j+60)*.37,rx=.045+vrand(seed,j+80)*.10;
+   ellipse(g,Math.cos(a)*d,Math.sin(a)*d,rx,rx*.5,a+.5,ink(ph.organelles,.65),ink(ph.organelles,.6,-24),.017);
+  }
+  if(p.type===3){
+   const gut=clamp(p.gut/(p.eMax*.28),0,1);for(let j=0;j<4;j++){let a=2.3+j*.55;circle(g,Math.cos(a)*.65,Math.sin(a)*.65,.08+gut*.07,ink(ph.organelles,.20+gut*.35),ink(ph.organelles,.50,12),.019);}
+   for(let j=0;j<3;j++){g.beginPath();g.moveTo(-.7,j*.16-.15);g.quadraticCurveTo(-.4,j*.20-.24,.5,j*.18-.14);g.strokeStyle=color(hue+10,25,83,.11);g.lineWidth=.022;g.stroke();}
+  }
+ }
+ const nc=ink(ph.nucleus);
+ const nx=p.type===0?.02:.16,ny=-.06,nr=.26+gns[5]*.10;
+ ellipse(g,nx+.025,ny+.045,nr+.055,nr*.87,0,color(hue-10,33,16,.55));
+ ellipse(g,nx,ny,nr,nr*.83,-.3,nc,color(hue+10,27,77,.47),.029);
+ circle(g,nx+.025,ny,.094,ink(ph.sensory,.85,-22));
+ if(p.type===3){g.beginPath();g.ellipse(nx,ny,nr+.058,nr*.88,-.3,0,TAU);g.strokeStyle=ink(ph.growth,.92);g.lineWidth=.039;g.stroke();}
+ ellipse(g,nx-.08,ny-.1,.09,.035,-.45,'rgba(247,247,218,.66)');
+ if(detail>1){for(let i=0;i<8;i++){let a=vrand(seed,i+100)*TAU;circle(g,nx+Math.cos(a)*.18,ny+Math.sin(a)*.14,.013,'rgba(249,241,213,.6)');}}
+ // Heritable constellation: pigment alters marking placement and intensity, not the simulation RNG.
+ for(let i=0;i<3+Math.floor(gns[8]*4);i++){let a=vrand(seed,i+140)*TAU,d=.3+vrand(seed,i+150)*.5;circle(g,Math.cos(a)*d,Math.sin(a)*d,.018+gns[8]*.015,color(hue+24,40,79,.6));}
+ if(health<.80){for(let j=0;j<Math.floor((1-health)*5)+1;j++){let a=vrand(seed,j+200)*TAU;g.beginPath();g.moveTo(Math.cos(a)*.65,Math.sin(a)*.65);g.lineTo(Math.cos(a+.08)*1.05,Math.sin(a+.08)*1.05);g.strokeStyle=color(hue-18,48,19,.85);g.lineWidth=.04;g.stroke();}}
+ g.restore();
+ // Subtle wet membrane edge and a directional highlight, not a glowing bubble.
+ smoothPath(g,points);g.strokeStyle=ink(ph.membrane,.75,14);g.lineWidth=.026+.021*gns[2];g.stroke();
+ g.beginPath();g.ellipse(-.22,-.28,.58,.5,-.2,3.3,4.6);g.strokeStyle='rgba(238,246,218,.47)';g.lineWidth=.045;g.stroke();
+ if(p.type===3&&detail>1){for(let j=0;j<4;j++){let a=-.65+j*.42;g.beginPath();g.moveTo(Math.cos(a)*.96,Math.sin(a)*.96);g.quadraticCurveTo(Math.cos(a)*1.16,Math.sin(a)*1.16,Math.cos(a+.12*Math.sin(t*4+j))*1.20,Math.sin(a+.12*Math.sin(t*4+j))*1.20);g.strokeStyle=ink(ph.sensory,.80);g.lineWidth=.024;g.stroke();}}
+ if(p.lastMutationTick>world.tick-70&&!ghost){g.setLineDash([.11,.18]);g.beginPath();g.arc(0,0,1.35,t*.6,t*.6+TAU);g.strokeStyle=`rgba(220,204,125,${clamp(1-(world.tick-p.lastMutationTick)/70,0,1)*.75})`;g.lineWidth=.035;g.stroke();g.setLineDash([]);}
+ g.restore();
+}
+function dietColor(d){let h=d<.5?155+(45-155)*(d/.5):45+(8-45)*((d-.5)/.5);return color(h,45,63);}
+function geneDescription(type,index){
+ const common=['Mature body radius; present size also depends on age and tissue','Locomotion and cytoplasm hue','Protective membrane / plates: deeper color means greater defense','Spine / feeding-arm strength and coloration','Sensory range and internal sensor color','Assimilation rate and organelle / chloroplast hue','Reproduction timing and budding structures','Mixo food preference and nucleus hue','Neutral inherited flecks only; no effect on functional part colors'];
+ if(type===0&&index===2)return 'Defensive lobe + rim: pale green to deep blue; armor costs growth and budding time';
+ if(type===0&&index===6)return 'Budding lobe + nucleus: slate to lime to yellow; yellower means higher fertility';
+ return common[index];
+}
+function updateColorKey(p){
+ const ph=P.fromGenes(p.type,p.genes),key=$('colorKey');
+ if(key.dataset.species!==String(p.type)||key.children.length!==ph.parts.length){
+  key.replaceChildren();key.dataset.species=String(p.type);
+  for(const part of ph.parts){const row=document.createElement('button'),swatch=document.createElement('i'),text=document.createElement('span'),value=document.createElement('b');row.className='part-key';row.append(swatch,text,value);key.appendChild(row);}
+ }
+ ph.parts.forEach((a,i)=>{const row=key.children[i];row.children[0].style.background=P.css(a[3]);row.children[1].textContent=a[0]+' · '+a[1];row.children[2].textContent=Math.round(p.genes[a[2]]*100);row.title=a[4]+'. '+geneDescription(p.type,a[2]);row.onclick=()=>explainGene(a[2]);row.setAttribute('aria-label',a[0]+': '+a[1]+', '+Math.round(p.genes[a[2]]*100)+'. Tap to understand this gene.');});
+}
+function genotypePortrait(type,genes,lineage=123){
+ // A reference drawing, not a newly spawned organism. derive only touches this local object.
+ const sz=world.adultScale(type,genes),p={id:-1,type,genes:genes.slice(),lineage,mass:SPECIES[type].mass*sz*sz,stress:0,action:null,state:type===0?'photosynthesize':'drift',lastMutationTick:-99999,age:60,gut:0};
+ world.derive(p);p.health=p.hMax;p.energy=p.eMax*.65;return p;
+}
+function studyCanvas(id,height){
+ const c=$(id),r=c.getBoundingClientRect();if(!r.width)return null;
+ const ratio=Math.min(1.5,window.devicePixelRatio||1);const tw=Math.round(r.width*ratio),th=Math.round(height*ratio);if(c.width!==tw)c.width=tw;if(c.height!==th)c.height=th;const g=c.getContext('2d');if(!g)return null;g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,r.width,height);return {g,w:r.width,h:height};
+}
+function drawTraitStudy(){
+ const refs=[['Fast grower',.16,.88],['Mixed investment',.50,.55],['Armored grower',.86,.20]];
+ const ref=studyCanvas('gooStrategyCanvas',160);
+ if(ref){for(let i=0;i<refs.length;i++){
+  const genes=C.BASE[0].slice();genes[0]=.5;genes[2]=refs[i][1];genes[6]=refs[i][2];genes[5]=.60;genes[8]=.5;
+  const p=genotypePortrait(0,genes),g=ref.g,x=ref.w*(i+.5)/3,unit=Math.min(3.7,ref.w/106);
+  g.save();g.translate(x,79);circle(g,0,0,p.radius*unit*1.5,null,'#a3b69a21',1);drawOrganism(g,p,p.radius*unit,0,2);g.restore();
+  const col=$('gooStrategyLabels').children[i];col.querySelector('.strategy-stats').textContent='Fertility '+Math.round(genes[6]*100)+' · Armor '+Math.round(genes[2]*100);
+  col.querySelector('.strategy-rates').textContent=world.reproductionPeriod(p).toFixed(1)+'s min. budding';
+ }}
+ const p=selected();if(!p){$('comparisonNote').textContent='Select an organism in the dish to compare its inherited anatomy.';const c=studyCanvas('inheritanceCanvas',160);if(c)c.g.clearRect(0,0,c.w,c.h);return;}
+ const prior=p.parentId?p.parentGenes:(world.founders[p.lineage]?.genes||p.parentGenes);
+ const portraits=[genotypePortrait(p.type,prior,p.lineage),genotypePortrait(p.type,p.genes,p.lineage)];
+ const panel=studyCanvas('inheritanceCanvas',160);
+ if(panel){const unit=Math.min(p.type===1?2.95:3.55,panel.w/98);for(let i=0;i<2;i++){const q=portraits[i],g=panel.g;g.save();g.translate(panel.w*(i+.5)/2,80);g.rotate(q.type===0?0:-.28);circle(g,0,0,46,null,'#a3b69a21',1);drawOrganism(g,q,q.radius*unit,0,2);g.restore();}}
+ $('priorGenomeLabel').textContent=p.parentId?'PARENT #'+p.parentId+' · AT BIRTH':'FOUNDER GENOME · INITIAL';
+ $('currentGenomeLabel').textContent='SPECIMEN #'+p.id+' · G'+p.generation;
+ const changes=[];for(let i=0;i<KEYS.length;i++)if(Math.abs(p.genes[i]-prior[i])>.0001)changes.push(GENE_NAMES[i]+' '+((p.genes[i]-prior[i])*100>=0?'+':'')+((p.genes[i]-prior[i])*100).toFixed(1));
+ $('comparisonNote').textContent=changes.length?changes.join(' · '):'No gene differences from this reference. Identical genomes correctly produce identical trait colors.';
+ $('studyRules').textContent='Ecology v0.'+world.rulesVersion+(world.rulesVersion===1?' · This loaded v0.1 experiment retains its original mechanics. Replay starts the new Goo tradeoffs.':' · Blue defensive tissue reduces damage and grazing loss, at the cost of growth and budding speed.');
+}
+
+function clearStamps(){stampCache.clear();atlasNext=0;atlasFree=[];if(atlasCtx)atlasCtx.clearRect(0,0,ATLAS_SIZE,ATLAS_SIZE);}
+function ensureAtlas(){
+ if(atlasDisabled)return false;if(atlasCtx)return true;
+ try{atlas=document.createElement('canvas');atlas.width=ATLAS_SIZE;atlas.height=ATLAS_SIZE;atlasCtx=atlas.getContext('2d');if(!atlasCtx)throw new Error('Sprite surface unavailable');return true;}
+ catch(e){if(atlas){atlas.width=1;atlas.height=1;}atlas=null;atlasCtx=null;atlasDisabled=true;return false;}
+}
+function makeBackground(){
+ clearStamps();
+ // Reuse one surface across replays. Failed decorative allocation must not kill the dish.
+ try{
+ if(!background)background=document.createElement('canvas');
+ if(background.width!==W)background.width=W;if(background.height!==H)background.height=H;
+ const g=background.getContext('2d');if(!g){background.width=1;background.height=1;background=null;return;}
+ g.setTransform(1,0,0,1,0,0);
+ const gr=g.createRadialGradient(W*.44,H*.42,40,W*.5,H*.5,W*.65);gr.addColorStop(0,'#293d3c');gr.addColorStop(.60,'#1b3033');gr.addColorStop(1,'#102428');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ const seed=hashString(world.seed+'illustration');
+ for(let i=0;i<900;i++){const x=vrand(seed,i*3)*W,y=vrand(seed,i*3+1)*H,rr=.22+vrand(seed,i*3+2)*1.1;circle(g,x,y,rr,`rgba(176,192,162,${.025+vrand(seed,i+7000)*.10})`);}
+ g.strokeStyle='rgba(155,186,165,.024)';g.lineWidth=1;for(let x=0;x<W;x+=60){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}for(let y=0;y<H;y+=60){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+ }catch(e){if(background){background.width=1;background.height=1;}background=null;}
+}
+function resize(){
+ const vh=window.visualViewport?Math.min(innerHeight,window.visualViewport.height):innerHeight;
+ document.documentElement.style.setProperty('--app-h',Math.max(180,vh)+'px');
+ const rect=$('viewport').getBoundingClientRect();cw=Math.max(1,rect.width);ch=Math.max(1,rect.height);
+ // Bound the main backing store independently of screen density. This never touches World.
+ dpr=Math.min(window.devicePixelRatio||1,atlasDisabled?1:1.65,Math.sqrt(2500000/(cw*ch)));
+ const tw=Math.max(1,Math.round(cw*dpr)),th=Math.max(1,Math.round(ch*dpr));
+ if(canvas.width!==tw)canvas.width=tw;if(canvas.height!==th)canvas.height=th;
+ const reserve=viewMode==='cinema'?20:68;
+ fit=Math.max(.02,Math.min(Math.max(1,cw-24)/W,Math.max(1,ch-reserve)/H));
+ draw();
+}
+function requestResize(){if(resizeQueued)return;resizeQueued=true;requestAnimationFrame(()=>{resizeQueued=false;resize();if($('phenotypeDialog').classList.contains('open'))drawTraitStudy();});}
+function fillView(){zoom=clamp(Math.max(cw/W,Math.max(1,ch-18)/H)/fit,1,7);camX=W/2;camY=H/2;follow=false;$('followBtn').setAttribute('aria-pressed','false');draw();}
+function toWorld(x,y){let s=fit*zoom;return {x:(x-cw/2)/s+camX,y:(y-ch/2)/s+camY};}
+function toScreen(x,y){return {x:(x-camX)*fit*zoom+cw/2,y:(y-camY)*fit*zoom+ch/2};}
+function setZoom(z,x=cw/2,y=ch/2){let old=toWorld(x,y);zoom=clamp(z,.55,7);camX=old.x-(x-cw/2)/(fit*zoom);camY=old.y-(y-ch/2)/(fit*zoom);follow=false;$('followBtn').setAttribute('aria-pressed','false');draw();}
+function stamp(p){
+ // One bounded atlas replaces a separately allocated canvas for every organism.
+ // Exact genome keys: a subtle mutation can redraw a part without changing the ecology.
+ if(!ensureAtlas())return null;
+ const g=p.genes,action=p.action?((world.tick-p.action.tick)<3?1:(world.tick-p.action.tick)<11?2:3):0;
+ const key=p.type+'|'+g.join(',')+'|'+Math.floor(p.health/p.hMax*5)+'|'+Math.floor(p.energy/p.eMax*4)+'|'+Math.floor(p.gut/p.eMax*12)+'|'+action+'|'+Math.round(p.reach/p.radius*8);
+ let c=stampCache.get(p.id);
+ if(!c||c.key!==key){
+  if(!c){
+   if(!atlasFree.length&&atlasNext>=1024){clearStamps();}
+   const slot=atlasFree.length?atlasFree.pop():atlasNext++;
+   c={slot,sx:(slot%ATLAS_COLS)*ATLAS_TILE,sy:Math.floor(slot/ATLAS_COLS)*ATLAS_TILE,key:''};stampCache.set(p.id,c);
+  }
+  const a=atlasCtx;a.save();a.setTransform(1,0,0,1,0,0);a.clearRect(c.sx,c.sy,ATLAS_TILE,ATLAS_TILE);a.beginPath();a.rect(c.sx,c.sy,ATLAS_TILE,ATLAS_TILE);a.clip();a.translate(c.sx+ATLAS_TILE/2,c.sy+ATLAS_TILE/2);
+  drawOrganism(a,p,ATLAS_TILE*25/104,p.lineage*.713,1);a.restore();c.key=key;
+ }
+ return c;
+}
+function drawFood(g,f,t){
+ const radius=f.radius*(.55+.45*Math.sqrt(Math.max(0,f.amount/f.initial))),s=f.id*371;
+ g.save();g.translate(f.x,f.y);g.rotate(f.heading);
+ if(f.kind==='mixo_residue'||(world.rulesVersion>=4&&f.kind==='detritus'&&f.type===3)){
+  const pts=[];for(let i=0;i<6;i++){const a=i/6*TAU,r=radius*(.82+.12*vrand(s,i));pts.push([Math.cos(a)*r,Math.sin(a)*r]);}smoothPath(g,pts);g.fillStyle='#675277';g.fill();g.strokeStyle='#b79fc6';g.lineWidth=.7;g.stroke();g.beginPath();g.moveTo(-radius*.5,radius*.3);g.lineTo(radius*.45,-radius*.35);g.strokeStyle='#ccb8d899';g.lineWidth=.9;g.stroke();
+ }else if(f.kind==='detritus'){
+  const pts=[];for(let i=0;i<9;i++){let a=i/9*TAU,r=radius*(.75+.3*vrand(s,i));pts.push([Math.cos(a)*r,Math.sin(a)*r]);}smoothPath(g,pts);g.fillStyle='#857150';g.fill();g.strokeStyle='#b49a6845';g.lineWidth=.8;g.stroke();circle(g,-radius*.18,-radius*.24,radius*.21,'#c6ac7566');
+ }else{
+  g.globalAlpha=.35+.35*Math.min(1,f.amount/f.initial);const pts=[];for(let i=0;i<10;i++){let a=i/10*TAU,r=radius*(.7+.25*vrand(s,i));pts.push([Math.cos(a)*r,Math.sin(a)*r]);}smoothPath(g,pts);g.fillStyle=f.kind==='plant'?'#536a4c':'#786852';g.fill();g.strokeStyle=f.kind==='plant'?'#879c6d':'#ab9877';g.lineWidth=1;g.stroke();
+  for(let i=0;i<3;i++)circle(g,(vrand(s,i+25)-.5)*radius,(vrand(s,i+35)-.5)*radius,radius*.17,'#c2b28e55');
+ }g.restore();
+}
+function draw(){
+ if(!cw||!ch)return;
+ const g=ctx,s=fit*zoom,t=world.time;
+ if(follow&&selectedId){const p=world.byId.get(selectedId);if(p&&!p.dead){let ty=ch*.5;if(mobileSheet()&&$('inspector').classList.contains('open')){const vr=$('viewport').getBoundingClientRect(),ir=$('inspector').getBoundingClientRect();ty=Math.max(90,Math.min(ch,ir.top-vr.top))*.54;}camX=p.x;camY=p.y-(ty-ch/2)/(fit*zoom);}}
+ // Keep the actual habitat in view when an inspected specimen is near an edge.
+ // On a phone, only the field ABOVE the sheet needs to remain filled.
+ let visibleH=ch;
+ if(mobileSheet()&&$('inspector').classList.contains('open')){
+  const vr=$('viewport').getBoundingClientRect(),ir=$('inspector').getBoundingClientRect();
+  visibleH=Math.max(60,Math.min(ch,ir.top-vr.top));
+ }
+ const halfX=cw/(2*s),halfY=visibleH/(2*s),offsetY=(visibleH-ch)/(2*s);
+ camX=W*s<=cw?W/2:clamp(camX,halfX,W-halfX);
+ const visibleY=camY+offsetY;
+ camY=(H*s<=visibleH?H/2:clamp(visibleY,halfY,H-halfY))-offsetY;
+ // Refresh visible cell stamps in one phase before sampling the atlas.
+ // Interleaving writes to a source canvas with drawImage calls forces expensive
+ // synchronization on some renderers. This phase is read-only to the ecology.
+ if(!diagnostic&&!lightRender){
+  for(const p of world.cells){
+   const margin=p.radius*2;
+   if(p.x<camX-cw/(2*s)-margin||p.x>camX+cw/(2*s)+margin||p.y<camY-ch/(2*s)-margin||p.y>camY+ch/(2*s)+margin)continue;
+   if(p.radius*s>=4&&p.radius*s<=23)stamp(p);
+  }
+ }
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#101f23';g.fillRect(0,0,cw,ch);
+ // The rectangular field is the actual toroidal habitat. The surrounding frame is not a circular wall.
+ const top=toScreen(0,0);g.fillStyle='#070f1288';g.fillRect(top.x-5,top.y-5,W*s+10,H*s+10);
+ g.save();g.translate(cw/2-camX*s,ch/2-camY*s);g.scale(s,s);g.beginPath();g.rect(0,0,W,H);g.clip();if(background)g.drawImage(background,0,0);else{g.fillStyle='#243a39';g.fillRect(0,0,W,H);}
+ if(nutrient){for(let y=0;y<20;y++)for(let x=0;x<30;x++){let v=world.fields[y*30+x];g.fillStyle=`rgba(${Math.round(70+v*30)},${Math.round(75+v*80)},${Math.round(50+v*25)},.34)`;g.fillRect(x*40,y*39,40,39);}}
+ for(const f of world.food)drawFood(g,f,t);
+ for(const p of world.cells){
+  const margin=p.radius*2;if(p.x<camX-cw/(2*s)-margin||p.x>camX+cw/(2*s)+margin||p.y<camY-ch/(2*s)-margin||p.y>camY+ch/(2*s)+margin)continue;
+  const detail=lightRender||p.radius*s<4?0:p.radius*s>23?2:1;
+  g.save();g.translate(p.x,p.y);
+  if(diagnostic){circle(g,0,0,p.radius,'#17282a',SPECIES[p.type].color,1/s);g.beginPath();g.moveTo(0,0);g.lineTo(p.vx*.7,p.vy*.7);g.strokeStyle='#e2d7a5';g.lineWidth=1/s;g.stroke();}
+  else {g.rotate(p.type===0?0:p.heading);if(detail===1){const pulse=1+.016*Math.sin(t*2+p.lineage);g.scale(pulse,1/pulse);const extent=p.radius*104/25,cached=stamp(p);if(cached)g.drawImage(atlas,cached.sx,cached.sy,ATLAS_TILE,ATLAS_TILE,-extent/2,-extent/2,extent,extent);else drawOrganism(g,p,p.radius,t,1);}else drawOrganism(g,p,p.radius,t,detail);}
+  if(p.id===selectedId){g.setLineDash([3/s,5/s]);circle(g,0,0,p.radius+6/s,null,'#e5d8a0',.9/s);g.setLineDash([]);}
+  g.restore();
+ }
+ if(diagnostic&&selectedId){let p=world.byId.get(selectedId);if(p&&!p.dead){g.setLineDash([4/s,5/s]);circle(g,p.x,p.y,p.sense,null,'#b5cfbb44',1/s);g.setLineDash([]);let q=world.targetObj(p);if(q){g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+delta(p.x,q.x,W),p.y+delta(p.y,q.y,H));g.strokeStyle='#d4d49588';g.lineWidth=1/s;g.stroke();}g.beginPath();g.arc(p.x,p.y,p.radius+p.reach,p.heading-1,p.heading+1);g.strokeStyle='#e2a46e';g.lineWidth=2/s;g.stroke();}}
+ for(const f of world.fx){
+  const life=(world.tick-f.tick)/(f.kind==='radiation'?105:45);g.save();g.translate(f.x,f.y);
+  if(f.kind==='radiation'){
+   circle(g,0,0,65,'rgba(208,176,112,'+((1-life)*.035)+')');g.setLineDash([5,5]);circle(g,0,0,65,null,`rgba(228,207,136,${(1-life)*.8})`,1.4/s);g.setLineDash([]);circle(g,0,0,65*clamp(life*2,0,1),null,`rgba(227,221,151,${(1-life)*.4})`,1/s);
+  }else if(f.kind==='birth'){circle(g,0,0,5+life*25,null,`rgba(189,217,164,${(1-life)*.7})`,1.1/s);}
+  else if(f.kind==='bite'){
+   g.rotate(f.a);g.globalAlpha=1-life;g.strokeStyle=SPECIES[f.type].color;g.lineWidth=1.2/s;for(let i=-1;i<=1;i++){g.beginPath();g.moveTo(1+life*9,i*2);g.lineTo(5+life*14,i*5);g.stroke();}
+  }else if(f.kind==='death'){g.globalAlpha=(1-life)*.5;for(let i=0;i<5;i++){let a=i/5*TAU;circle(g,Math.cos(a)*life*18,Math.sin(a)*life*18,1.5,'#c3b896');}}
+  else if(f.kind==='feed'){circle(g,0,0,5+life*5,null,`rgba(199,211,141,${(1-life)*.35})`,.7/s);}
+  g.restore();
+ }
+ if(pointer&&tool!=='inspect'){
+  const q=toWorld(pointer.x,pointer.y);if(q.x>=0&&q.x<W&&q.y>=0&&q.y<H){g.setLineDash([4/s,4/s]);circle(g,q.x,q.y,tool==='radiate'?65:13,null,tool==='radiate'?'#ecce87aa':SPECIES[+tool].color,1/s);g.setLineDash([]);}
+ }
+ g.restore();
+ g.strokeStyle='#91a89266';g.lineWidth=1;g.strokeRect(top.x-.5,top.y-.5,W*s+1,H*s+1);
+ // Corner fiducials and a measured world-space scale bar.
+ g.strokeStyle='#b4c3a278';g.lineWidth=1.2;
+ for(const [x,y,dx,dy] of [[top.x,top.y,1,1],[top.x+W*s,top.y,-1,1],[top.x,top.y+H*s,1,-1],[top.x+W*s,top.y+H*s,-1,-1]]){g.beginPath();g.moveTo(x,y+dy*12);g.lineTo(x,y);g.lineTo(x+dx*12,y);g.stroke();}
+ const units=zoom<2?100:25,bw=units*s;g.strokeStyle='#b5c4ac99';g.beginPath();g.moveTo(22,ch-23);g.lineTo(22+bw,ch-23);g.moveTo(22,ch-26);g.lineTo(22,ch-20);g.moveTo(22+bw,ch-26);g.lineTo(22+bw,ch-20);g.stroke();g.font='12px ui-monospace,monospace';g.fillStyle='#bac7b9';g.fillText(units+' units',22,ch-31);
+ $('zoomLabel').textContent=zoom.toFixed(1)+'×';
+ drawPreview();
+ if(!bootReady){bootReady=true;if(window.PetriBoot)PetriBoot.ready();}
+}
+function drawPreview(){
+ if(!pc||!$('inspector').classList.contains('open')||$('inspector').getBoundingClientRect().width<1||getComputedStyle($('inspector')).display==='none')return;
+ const p=world.byId.get(selectedId)||selectedRef;if(!p){pc.setTransform(1,0,0,1,0,0);pc.clearRect(0,0,preview.width,preview.height);return;}
+ const r=preview.getBoundingClientRect();if(!r.width)return;if(preview.width!==Math.round(r.width*dpr)||preview.height!==Math.round(r.height*dpr)){preview.width=Math.round(r.width*dpr);preview.height=Math.round(r.height*dpr);}
+ pc.setTransform(dpr,0,0,dpr,0,0);pc.clearRect(0,0,r.width,r.height);
+ pc.save();pc.translate(r.width/2,r.height/2-3);pc.strokeStyle='#a4b69b18';pc.lineWidth=1;pc.beginPath();pc.arc(0,0,r.height*.37,0,TAU);pc.stroke();
+ for(let i=0;i<8;i++){let a=i/8*TAU;pc.beginPath();pc.moveTo(Math.cos(a)*r.height*.37,Math.sin(a)*r.height*.37);pc.lineTo(Math.cos(a)*r.height*.40,Math.sin(a)*r.height*.40);pc.stroke();}
+ pc.rotate(p.type===0?0:-.28);
+ const extent=p.type===1?Math.max(1.5,1+p.reach/Math.max(5,p.radius)):1.35;
+ const sz=Math.min((r.width-26)/(2*extent),(r.height-20)/(2*extent))*.94;
+ drawOrganism(pc,p,sz,world.time,2,p.dead);pc.restore();
+
+}
+function buildGenes(){
+ for(let i=0;i<KEYS.length;i++){const row=document.createElement('div');row.className='gene';const label=document.createElement('span');label.textContent=GENE_NAMES[i];const track=document.createElement('span');track.className='track';const fill=document.createElement('i');fill.className='fill';const mark=document.createElement('i');mark.className='mark';track.append(fill,mark);const value=document.createElement('b');const change=document.createElement('span');change.className='change';row.append(label,track,value,change);$('genes').appendChild(row);geneUI.push({row,fill,mark,value,change});}
+}
+function selected(){let p=world.byId.get(selectedId);if(p)selectedRef=p;return p||selectedRef;}
+function select(p,open=false){
+ if(!p)return;selectedId=p.id;selectedRef=p;updateUI();draw();
+ if(open){closeAdd();$('firstHint').hidden=true;showInspector(touchUI.expanded);}
+}
+function updateUI(){
+ const counts=world.counts();const census=world.evolutionCensus();followLivingLineage();$('totalPop').textContent=world.cells.length;$('generation').textContent='G'+world.maxGeneration();$('births').textContent=world.stats.births;for(let i=0;i<4;i++){$('pop'+i).textContent=counts[i];$('popGen'+i).textContent='G'+census[i].generation+' · '+(census[i].births===null?'—':census[i].births)+' births';$('fieldPop'+i).textContent=counts[i];$('fieldGen'+i).textContent='G'+census[i].generation;}
+ $('simTime').textContent='T+ '+fmtTime(world.time);$('seedState').textContent='Seed '+world.seed+(world.stats.capHits?' · safety cap reached':'');$('latestEvent').textContent=world.log[0]?.text||'Observing…';$('emptyNote').classList.toggle('hidden',world.cells.length!==0);
+ const p=selected();if(p){
+  $('readiness').textContent=birthReadiness(p);$('readiness').classList.toggle('blocked',!$('readiness').textContent.startsWith('Ready'));
+  $('speciesName').textContent=SPECIES[p.type].name;$('speciesName').style.color=SPECIES[p.type].color;$('speciesRole').textContent=SPECIES[p.type].role;$('specimenId').textContent='SPECIMEN '+p.id;$('specimenAge').textContent='AGE '+Math.floor(p.age)+'s';
+  $('behavior').textContent=p.dead?'Deceased':STATE_NAMES[p.state]||p.state;$('behavior').style.borderColor=p.dead?'#876b57':SPECIES[p.type].color;
+  $('lineageId').textContent='Lineage '+p.lineage+' · G'+p.generation;
+  for(const [id,v] of [['body',p.health/p.hMax],['energy',p.energy/p.eMax],['gut',p.gut/(p.eMax*.28)]]){const pct=clamp(Math.round(v*100),0,100);$(id+'Bar').style.width=pct+'%';$(id+'Value').textContent=pct+'%';}
+  let differences=0;
+  for(let i=0;i<KEYS.length;i++){const ui=geneUI[i],g=p.genes[i],par=p.parentGenes[i],dv=g-par;if(Math.abs(dv)>.0001)differences++;ui.row.classList.toggle('hidden',(i===7&&p.type!==3)||(p.type===0&&[1,3,4].includes(i)));ui.fill.style.width=g*100+'%';ui.fill.style.background=P.css(P.fromGenes(p.type,p.genes).geneColors[i]);ui.mark.style.left=par*100+'%';ui.value.textContent=Math.round(g*100);ui.change.textContent=Math.abs(dv)<.0001?'—':(dv>0?'+':'')+(dv*100).toFixed(1);ui.change.classList.toggle('unchanged',Math.abs(dv)<.0001);ui.row.title=`${geneDescription(p.type,i)}. ${GENE_NAMES[i]}: ${(g*100).toFixed(1)}. Parent: ${(par*100).toFixed(1)}. Change: ${dv>=0?'+':''}${(dv*100).toFixed(1)}.`;}
+  updateColorKey(p);
+  let relatives=world.cells.filter(q=>q.lineage===p.lineage).length;
+  $('lineageNote').textContent=(p.parentId?'Parent #'+p.parentId+' → generation '+p.generation:'Founder genome')+'\n'+differences+' traits differ · '+relatives+' living in this lineage';$('lineageNote').style.whiteSpace='pre-line';
+  const maturity=Math.sqrt(p.mass/p.targetMass)*100;
+  const rates=p.type===0?`Minimum budding interval ${world.reproductionPeriod(p).toFixed(1)}s · growth ×${world.growthMultiplier(p).toFixed(2)} · grazing injury resistance ${(100*p.armor/(1+p.armor)).toFixed(0)}%. `:`Minimum birth interval ${world.reproductionPeriod(p).toFixed(1)}s · growth ×${world.growthMultiplier(p).toFixed(2)}. `;
+  $('traitReadout').textContent=rates+(p.type===1&&world.rulesVersion>=4?'Goo-cover movement drag '+Math.round(100*(1-world.habitatDrag(p)))+'%. ':'')+`Inherited adult radius ${(SPECIES[p.type].radius*world.adultScale(p.type,p.genes)).toFixed(1)} units; current ${p.radius.toFixed(1)} (${maturity.toFixed(0)}% of mature radius). Color is genotype; wounds and present size also reflect condition.`;
+
+ }else{
+  $('readiness').textContent='Select a living specimen to inspect its next-birth requirements.';$('speciesName').textContent='Select a cell';$('speciesName').style.color='#eeeee2';$('speciesRole').textContent='Tap an organism to read its inheritance.';
+  $('specimenId').textContent='NO SPECIMEN';$('specimenAge').textContent='';$('behavior').textContent='Observing';$('lineageId').textContent='';
+  for(const id of ['body','energy','gut']){$(id+'Bar').style.width='0%';$(id+'Value').textContent='—';}
+  for(const u of geneUI){u.fill.style.width='0%';u.mark.style.left='0%';u.value.textContent='—';u.change.textContent='—';}
+  $('colorKey').replaceChildren();$('lineageNote').textContent='Place a founder, then select it to follow a lineage.';$('traitReadout').textContent='Every descendant inherits its parent’s traits, with a chance of mutation.';
+ }
+ if(stampCache.size>world.cells.length+70){const alive=new Set(world.cells.map(p=>p.id));for(const id of stampCache.keys())if(!alive.has(id)){const old=stampCache.get(id);atlasFree.push(old.slot);stampCache.delete(id);}}
+ updateTouchUI(census);
+ if($('evolutionDialog').classList.contains('open'))drawEvolution(census);
+ $('undoBtn').disabled=!undoState;
+ if($('phenotypeDialog').classList.contains('open'))drawTraitStudy();
+ if($('labDialog').classList.contains('open')){
+  $('upgradeRulesBtn').disabled=world.rulesVersion>=4;$('upgradeRulesBtn').textContent=world.rulesVersion>=4?'v0.4 rules active':'Apply v0.4 to this run';
+  $('hashText').textContent='Tick '+world.tick+' · '+world.fingerprint()+' · ecology v0.'+world.rulesVersion;
+  $('warningList').replaceChildren();for(const msg of world.ecosystemWarnings()){const el=document.createElement('p');el.textContent=msg;$('warningList').appendChild(el);}
+  $('outcomeText').textContent=`${world.stats.births} births · ${world.stats.mutations} trait mutations\nDeaths: ${world.stats.predation} predation, ${world.stats.starvation} starvation, ${world.stats.senescence||0} old age, ${world.stats.radiation} radiation, ${world.stats.rivalry||0} rivalry.\nHairy: ${world.stats.disputes||0} disputes · ${world.stats.rivalHits||0} contact strikes · ${world.stats.huntDenials||0} rejected shared hunts.\nSafety-cap deferrals: ${world.stats.capHits}`;$('outcomeText').style.whiteSpace='pre-line';
+  $('logList').replaceChildren();for(const e of world.log.slice(0,8)){let el=document.createElement('div');el.textContent=fmtTime(e.tick*DT)+'  '+e.text;$('logList').appendChild(el);}
+ }
+}
+function rememberIntervention(){undoState=JSON.parse(JSON.stringify(world.snapshot()));}
+function followLivingLineage(){
+ if(!autoLineage||!selectedId||!selectedRef)return;
+ const old=selectedRef,candidates=world.cells.filter(p=>p.lineage===old.lineage).sort((a,b)=>b.generation-a.generation||b.id-a.id);
+ if(candidates.length&&(candidates[0].generation>old.generation||!world.byId.has(selectedId))){selectedId=candidates[0].id;selectedRef=candidates[0];toast('Following lineage '+old.lineage+' → '+SPECIES[old.type].name+' #'+selectedId+' · G'+selectedRef.generation);}
+}
+function evolvedSpecimen(type){return world.cells.filter(p=>p.type===type).sort((a,b)=>b.generation-a.generation||b.mutationCount-a.mutationCount||b.id-a.id)[0];}
+function inspectEvolved(type){const p=evolvedSpecimen(type);if(!p){toast(SPECIES[type].name+' is absent. Add a founder with its placement tool.');return;}select(p,true);}
+function drawEvolution(census=world.evolutionCensus()){
+ for(let i=0;i<4;i++){
+  const c=census[i],p=evolvedSpecimen(i);$('evoGeneration'+i).textContent='G'+c.generation;
+  $('evoCounts'+i).textContent=c.count+' alive · record G'+c.highestGeneration;
+  $('evoDetail'+i).textContent=(c.births===null?'Legacy counters':c.births+' births')+' · '+c.lineages+' families';
+  const active=i===0?[0,2,5,6]:i===3?[0,1,2,3,4,5,6,7]:[0,1,2,3,4,5,6];
+  $('evoSpread'+i).textContent='Trait spread '+(active.reduce((v,k)=>v+c.sd[k],0)/active.length*100).toFixed(1)+' points';
+  const canvas=$('evoPortrait'+i),r=canvas.getBoundingClientRect();if(!r.width)continue;const ratio=Math.min(dpr,1.6);if(canvas.width!==Math.round(r.width*ratio))canvas.width=Math.round(r.width*ratio);if(canvas.height!==Math.round(r.height*ratio))canvas.height=Math.round(r.height*ratio);const g=canvas.getContext('2d');if(!g)continue;
+  g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,r.width,r.height);g.save();g.translate(r.width/2,r.height/2);
+  if(p){const extent=p.type===1?Math.max(1.5,1+p.reach/Math.max(5,p.radius)):1.35;g.rotate(p.type===0?0:-.28);drawOrganism(g,p,Math.min(p.radius*3.8,(r.width-10)/(2*extent),(r.height-16)/(2*extent)),world.time,2);}
+  else{g.fillStyle='#91a89b';g.font='14px system-ui';g.textAlign='center';g.fillText('Locally extinct',0,0);}g.restore();
+ }
+ $('evoWarnings').textContent=world.ecosystemWarnings().join(' ');
+}
+function setUIScale(value){uiScale=clamp(Number(value)||1,1,1.3);document.documentElement.style.setProperty('--ui-scale',String(uiScale));$('uiScaleParam').value=uiScale;$('uiScaleLabel').textContent=Math.round(uiScale*100)+'%';try{localStorage.setItem('petri-ui-scale',String(uiScale));}catch(_){}requestResize();}
+function branchFuture(){if(world.rulesVersion<4){toast('Apply v0.4 rules before branching.');return;}rememberIntervention();const a=new Uint32Array(1);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else a[0]=Date.now()>>>0;world.command({kind:'branch',seed:a[0].toString(36)});updateUI();toast('Same living state; a different seeded future begins here.');}
+function drawChart(){
+ const c=$('populationChart'),r=c.getBoundingClientRect();if(r.width<1)return;if(c.width!==Math.round(r.width*dpr)||c.height!==Math.round(r.height*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);}const g=c.getContext('2d');if(!g)return;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,r.width,r.height);const hist=world.history;if(!hist.length)return;let max=50;for(const a of hist)for(const n of a.counts)max=Math.max(n,max);max*=1.12;
+ g.strokeStyle='#91a89220';g.lineWidth=1;for(let i=1;i<4;i++){g.beginPath();g.moveTo(0,r.height*i/4);g.lineTo(r.width,r.height*i/4);g.stroke();}
+ for(let type=0;type<4;type++){g.beginPath();for(let i=0;i<hist.length;i++){let x=hist.length===1?0:i/(hist.length-1)*r.width,y=r.height-5-hist[i].counts[type]/max*(r.height-9);if(!i)g.moveTo(x,y);else g.lineTo(x,y);}g.strokeStyle=SPECIES[type].color;g.lineWidth=1.3;g.stroke();}
+}
+function toast(msg){$('notice').textContent=msg;$('notice').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('notice').classList.remove('show'),2800);}
+function reset(seed=$('seed').value,preset=$('preset').value){
+ touchUI.checkpointEpoch++;touchUI.avatarKeys.clear();
+ clearTimeout(toastTimer);$('notice').classList.remove('show');
+ undoState=null;world=new World(seed.trim()||'petri-09',preset);$('seed').value=world.seed;$('preset').value=world.preset;camX=W/2;camY=H/2;zoom=1;follow=false;selectedId=null;selectedRef=null;accumulator=0;lastFrame=0;setPaused(false);$('followBtn').setAttribute('aria-pressed','false');makeBackground();syncParams();const p=world.cells.find(q=>q.type===3)||world.cells[0];if(p)select(p);updateUI();if(viewMode!=='workbench'&&(initialTouch||innerWidth<=900))fillView();else draw();
+}
+function syncParams(){for(const k of ['mutation','light','metabolism','gooVariation','animalVariation']){$(k+'Param').value=world.params[k]===undefined?1:world.params[k];$(k+'Param').disabled=(k==='gooVariation'&&world.rulesVersion<3)||(k==='animalVariation'&&world.rulesVersion<4);$(k+'Label').textContent=(world.params[k]===undefined?1:world.params[k]).toFixed(1)+'×';}}
+function setPaused(v){
+ paused=!!v;accumulator=0;lastFrame=0;
+ $('pauseBtn').textContent=v?'▶':'Ⅱ';$('pauseBtn').setAttribute('aria-label',v?'Resume simulation':'Pause simulation');
+ $('fieldPause').textContent=v?'▶':'Ⅱ';$('fieldPause').setAttribute('aria-label',v?'Resume simulation':'Pause simulation');
+ $('pausedBanner').style.display=v?'block':'none';document.body.classList.toggle('is-paused',paused);
+}
+function setTool(v){
+ if(!['inspect','radiate','0','1','2','3'].includes(String(v)))return;
+ tool=String(v);closeAdd();
+ for(const b of document.querySelectorAll('[data-tool]')){b.classList.toggle('active',b.dataset.tool===tool);b.setAttribute('aria-pressed',String(b.dataset.tool===tool));}
+ $('addTool').classList.toggle('active',/^[0-3]$/.test(tool));
+ $('actionRibbon').hidden=tool==='inspect';
+ if(tool==='inspect'){touchUI.repeat=false;$('repeatTool').textContent='Repeat: off';$('repeatTool').setAttribute('aria-pressed','false');}
+ else {$('firstHint').hidden=true;hideInspector();}
+ $('actionText').textContent=tool==='radiate'?'Tap a patch to mutate it. Radiation also injures cells.':tool==='inspect'?'':('Tap the dish to add a '+SPECIES[+tool].name+' founder.');
+ $('hint').textContent=tool==='inspect'?'Tap a cell · drag to explore · pinch to zoom':$('actionText').textContent;
+ draw();
+}
+function actionAt(x,y){let q=toWorld(x,y);if(q.x<0||q.x>=W||q.y<0||q.y>=H)return;
+ if(tool==='inspect'){let nearest=null,bd=Infinity;for(const p of world.cells){let d=Math.hypot(p.x-q.x,p.y-q.y);if(d<Math.max(p.radius+5,26/(fit*zoom))&&d<bd){nearest=p;bd=d;}}if(nearest)select(nearest,true);else {const f=world.food.find(f=>Math.hypot(f.x-q.x,f.y-q.y)<Math.max(f.radius+4,12/(fit*zoom)));if(f)toast(f.kind==='mixo_residue'?'Mixo residue: mineral recycling only. No Mixo can eat it.':f.kind==='detritus'?'Hairy / Shelly pellet: finite edible detritus for Mixo.':f.kind==='plant'?'Dead plant tissue: food for grazers and Mixos.':'Carrion: finite food for predators and Mixos.');}}
+ else{rememberIntervention();world.command(tool==='radiate'?{kind:'radiate',x:q.x,y:q.y}:{kind:'place',type:+tool,x:q.x,y:q.y});world.reindex();updateUI();draw();if(tool==='radiate')toast(world.log[0].text);else toast('Founder added. Its descendants will inherit and mutate.');if(!touchUI.repeat)setTool('inspect');}
+}
+const pointers=new Map();let gesture=null,down=null;
+canvas.addEventListener('pointerdown',e=>{
+ if(e.button>0)return;try{if(canvas.setPointerCapture)canvas.setPointerCapture(e.pointerId);}catch(ignore){}const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;pointers.set(e.pointerId,{x,y});pointer={x,y};
+ if(pointers.size===1){down={x,y,camX,camY,moved:false};lastTouchMoved=false;}
+ else {const [a,b]=[...pointers.values()];gesture={distance:Math.hypot(a.x-b.x,a.y-b.y),zoom,anchor:toWorld((a.x+b.x)/2,(a.y+b.y)/2)};lastTouchMoved=true;if(down)down.moved=true;}
+});
+canvas.addEventListener('pointermove',e=>{
+ const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;pointer={x,y};if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x,y});
+ if(pointers.size>=2&&gesture){const [a,b]=[...pointers.values()];zoom=clamp(gesture.zoom*Math.hypot(a.x-b.x,a.y-b.y)/Math.max(1,gesture.distance),.55,7);camX=gesture.anchor.x-((a.x+b.x)/2-cw/2)/(fit*zoom);camY=gesture.anchor.y-((a.y+b.y)/2-ch/2)/(fit*zoom);follow=false;$('followBtn').setAttribute('aria-pressed','false');}
+ else if(down&&!gesture){let dx=x-down.x,dy=y-down.y;if(Math.hypot(dx,dy)>5)down.moved=true;if(down.moved){camX=down.camX-dx/(fit*zoom);camY=down.camY-dy/(fit*zoom);follow=false;$('followBtn').setAttribute('aria-pressed','false');}}
+ draw();
+});
+canvas.addEventListener('pointerup',e=>{let rect=canvas.getBoundingClientRect();if(pointers.size===1&&down&&!down.moved&&!lastTouchMoved)actionAt(e.clientX-rect.left,e.clientY-rect.top);pointers.delete(e.pointerId);if(!pointers.size){gesture=null;down=null;}else{lastTouchMoved=true;}try{canvas.releasePointerCapture(e.pointerId);}catch(_){} });
+canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);gesture=null;down=null;lastTouchMoved=true;});canvas.addEventListener('pointerleave',()=>{if(!pointers.size)pointer=null;});
+canvas.addEventListener('wheel',e=>{e.preventDefault();const r=canvas.getBoundingClientRect();setZoom(zoom*Math.exp(-e.deltaY*.0013),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+async function save(){
+ const text=JSON.stringify(world.snapshot()),name='petri-run-'+world.tick+'.json';
+ try{
+  if(initialTouch&&navigator.share&&navigator.canShare&&typeof File!=='undefined'){
+   const file=new File([text],name,{type:'application/json'});
+   if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'PETRI living lineage'});toast('Run handed to the share sheet.');return;}catch(e){if(e.name==='AbortError')return;}}
+  }
+  const blob=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('Run export requested. Keep this JSON to restore its exact history.');
+ }catch(e){toast('Could not export: '+e.message);}
+}
+function load(){ $('loadFile').click(); }
+$('loadFile').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{if(f.size>12*1024*1024)throw new Error('File is too large.');
+ const text=typeof f.text==='function'?await f.text():await new Promise((res,rej)=>{const reader=new FileReader();reader.onload=()=>res(reader.result);reader.onerror=rej;reader.readAsText(f);});
+ const data=JSON.parse(text);World.restore(JSON.parse(JSON.stringify(data)));
+ requestConfirm('Open this saved dish?','The current population will be replaced. Export it first to keep both.',()=>{applyRestored(data);dialogPause=true;closeDialogs();setPaused(true);toast('Restored at tick '+world.tick+'. Paused so you can look around.');});
+ }catch(err){toast('Could not load: '+err.message);}e.target.value='';
+});
+function openDialog(id){
+ if(!$(id))return;closeAdd();syncParams();$('labPreset').value=world.preset;$('labSeed').value=world.seed;
+ if(dialogPause===null){dialogPause=paused;touchUI.returnFocus=document.activeElement;}
+ document.querySelectorAll('.dialog-back.open').forEach(d=>d.classList.remove('open'));
+ setPaused(true);setBackgroundInert(true);$(id).classList.add('open');
+ updateUI();const first=$(id).querySelector('[data-close],button');if(first)try{first.focus({preventScroll:true});}catch(_){first.focus();}
+}
+function closeDialogs(){
+ if($('confirmDialog').classList.contains('open')&&touchUI.pendingConfirm){const back=touchUI.pendingConfirm.back;touchUI.pendingConfirm=null;if(back){openDialog(back);return;}}
+ if($('recoveryDialog').classList.contains('open'))touchUI.recoveryPending=false;
+ document.querySelectorAll('.dialog-back.open').forEach(d=>d.classList.remove('open'));setBackgroundInert(false);
+ if(dialogPause!==null)setPaused(dialogPause);dialogPause=null;
+ const f=touchUI.returnFocus;touchUI.returnFocus=null;if(f&&f.isConnected&&f.getClientRects().length){try{f.focus({preventScroll:true});}catch(_){}}
+ requestResize();
+}
+for(const b of document.querySelectorAll('[data-close]'))b.addEventListener('click',closeDialogs);for(const d of document.querySelectorAll('.dialog-back'))d.addEventListener('click',e=>{if(e.target===d)closeDialogs();});
+$('traitKeyBtn').onclick=$('compareBtn').onclick=$('portraitBtn').onclick=$('labTraitBtn').onclick=()=>openDialog('phenotypeDialog');
+$('fieldHelp').onclick=$('helpBtn').onclick=()=>openDialog('helpDialog');$('fieldMenu').onclick=$('settingsBtn').onclick=()=>openDialog('labDialog');$('saveBtn').onclick=$('labSave').onclick=save;$('loadBtn').onclick=$('labLoad').onclick=load;
+$('replayBtn').onclick=()=>{reset();toast('Same seed. Same initial world.');};$('preset').onchange=()=>reset();$('seed').addEventListener('keydown',e=>{if(e.key==='Enter')reset();});$('pauseBtn').onclick=()=>setPaused(!paused);
+function setSpeed(v){speed=Number(v);$('fieldSpeed').value=String(speed);for(const q of document.querySelectorAll('[data-speed]'))q.classList.toggle('active',Number(q.dataset.speed)===speed);}
+for(const b of document.querySelectorAll('[data-speed]'))b.onclick=()=>setSpeed(b.dataset.speed);$('fieldSpeed').onchange=e=>setSpeed(e.target.value);
+for(const b of document.querySelectorAll('[data-tool]'))b.onclick=()=>setTool(b.dataset.tool);
+for(const b of document.querySelectorAll('[data-species]'))b.onclick=()=>{const candidates=world.cells.filter(p=>p.type===+b.dataset.species),index=candidates.findIndex(p=>p.id===selectedId);if(candidates.length)select(candidates[(index+1)%candidates.length],true);else toast(SPECIES[+b.dataset.species].name+' is absent. Use its placement tool to introduce a founder.');};
+$('fitBtn').onclick=()=>{zoom=1;camX=W/2;camY=H/2;follow=false;$('followBtn').setAttribute('aria-pressed','false');draw();};$('zoomIn').onclick=()=>setZoom(zoom*1.4);$('zoomOut').onclick=()=>setZoom(zoom/1.4);
+$('followBtn').onclick=()=>{follow=!follow;$('followBtn').setAttribute('aria-pressed',String(follow));draw();};
+$('descendantBtn').onclick=()=>{const p=selected();if(!p)return;const rel=world.cells.filter(q=>q.lineage===p.lineage).sort((a,b)=>a.id-b.id);const i=rel.findIndex(q=>q.id===selectedId);if(rel.length)select(rel[(i+1)%rel.length]);else toast('This lineage has no living descendants.');};
+$('fieldInspector').onclick=$('mobileInspector').onclick=()=>{$('inspector').classList.toggle('open');$('closeInspector').style.display='block';drawPreview();};$('closeInspector').onclick=()=>$('inspector').classList.remove('open');
+$('diagnosticBtn').onclick=()=>{diagnostic=!diagnostic;$('diagnosticBtn').setAttribute('aria-pressed',String(diagnostic));draw();};$('nutrientBtn').onclick=()=>{nutrient=!nutrient;$('nutrientBtn').setAttribute('aria-pressed',String(nutrient));draw();};$('detailBtn').onclick=()=>{lightRender=!lightRender;$('detailBtn').setAttribute('aria-pressed',String(lightRender));clearStamps();draw();};
+for(const k of ['mutation','light','metabolism','gooVariation','animalVariation'])$(k+'Param').addEventListener('input',e=>{world.command({kind:'param',name:k,value:Number(e.target.value)});$(k+'Label').textContent=Number(e.target.value).toFixed(1)+'×';});
+$('upgradeRulesBtn').onclick=()=>{if(world.upgradeRules()){clearStamps();syncParams();updateUI();draw();toast('v0.4 rules applied. Your population and inherited genes are preserved.');}};
+$('evolutionBtn').onclick=$('labEvolutionBtn').onclick=()=>openDialog('evolutionDialog');
+$('branchBtn').onclick=$('censusBranch').onclick=branchFuture;$('censusSave').onclick=save;
+$('undoBtn').onclick=()=>{if(!undoState)return;world=World.restore(undoState);undoState=null;selectedId=null;selectedRef=null;accumulator=0;lastFrame=0;clearStamps();makeBackground();syncParams();select(world.cells.find(p=>p.type===3)||world.cells[0]);updateUI();draw();toast('Rewound to the state before your last intervention.');};
+$('autoLineageBtn').onclick=()=>{autoLineage=!autoLineage;$('autoLineageBtn').setAttribute('aria-pressed',String(autoLineage));$('autoLineageBtn').textContent='Follow descendants '+(autoLineage?'✓':'off');};
+$('nextEvolvedBtn').onclick=()=>{const p=selected();if(p)inspectEvolved(p.type);};
+$('uiScaleParam').oninput=e=>setUIScale(e.target.value);
+for(const b of document.querySelectorAll('[data-evolved]'))b.onclick=()=>{if(b.dataset.dismissEvolution)closeDialogs();inspectEvolved(Number(b.dataset.evolved));};
+$('newSeedBtn').onclick=()=>{const a=new Uint32Array(1);if(window.crypto?.getRandomValues)crypto.getRandomValues(a);else a[0]=Date.now()>>>0;$('seed').value='pond-'+a[0].toString(36);reset();dialogPause=false;closeDialogs();toast('A new seeded habitat.');};
+window.addEventListener('keydown',e=>{
+ if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;
+ if(e.key==='Escape'){if(viewMode==='cinema')setView(lastVisibleMode);closeDialogs();setTool('inspect');hideInspector();return;}
+ if(document.querySelector('.dialog-back.open'))return;if(['BUTTON','SUMMARY'].includes(document.activeElement.tagName)&&[' ','Enter'].includes(e.key))return;
+ if(e.key.toLowerCase()==='h'){setView(viewMode==='cinema'?lastVisibleMode:'cinema');return;}if(e.key.toLowerCase()==='x'){toggleFullscreen();return;}
+ if(e.code==='Space'){e.preventDefault();setPaused(!paused);}else if(e.key.toLowerCase()==='r')setTool('radiate');else if(e.key.toLowerCase()==='i')setTool('inspect');else if(/^[1-4]$/.test(e.key))setTool(String(Number(e.key)-1));else if(e.key.toLowerCase()==='f')$('followBtn').click();else if(e.key==='+'||e.key==='=')setZoom(zoom*1.25);else if(e.key==='-')setZoom(zoom/1.25);else if(e.key==='?')openDialog('helpDialog');
+});
+// Trap keyboard focus in the active modal without interfering with the field's keyboard controls.
+window.addEventListener('keydown',e=>{const modal=document.querySelector('.dialog-back.open');if(e.key!=='Tab'||!modal)return;const items=[...modal.querySelectorAll('button,input,select')].filter(x=>!x.disabled&&x.getClientRects().length>0);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
+window.addEventListener('resize',requestResize);if(window.visualViewport){visualViewport.addEventListener('resize',requestResize);visualViewport.addEventListener('scroll',requestResize);}window.addEventListener('orientationchange',()=>{requestResize();setTimeout(requestResize,250);});if(typeof ResizeObserver!=='undefined')new ResizeObserver(requestResize).observe($('viewport'));
+document.addEventListener('visibilitychange',()=>{accumulator=0;lastFrame=0;});
+function setView(mode){
+ if(!['workbench','field','cinema'].includes(mode))return;
+ // Old Workbench links intentionally map to the uncluttered field.
+ mode=mode==='workbench'?'field':mode;
+ if(mode==='cinema')lastVisibleMode='field';viewMode=mode;document.body.setAttribute('data-view',mode);
+ $('layoutSelect').value=mode;document.querySelectorAll('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===mode)));
+ hideInspector();closeAdd();resize();
+}
+async function toggleFullscreen(){
+ const full=document.fullscreenElement||document.webkitFullscreenElement;
+ if(full){try{const end=document.exitFullscreen||document.webkitExitFullscreen;if(end){const result=end.call(document);if(result&&result.then)await result;}}catch(e){toast('Could not exit native full screen.');}return;}
+ if(viewMode==='workbench')setView('field');
+ const el=document.documentElement,enter=el.requestFullscreen||el.webkitRequestFullscreen;
+ if(!enter){setView('cinema');toast('Full-page field. For an app-style Safari screen, use Add to Home Screen.');return;}
+ try{const result=enter.call(el);if(result&&result.then)await result;}catch(e){toast('Native full screen is unavailable here. Just the dish still works from Menu → View.');}
+ requestResize();
+}
+function browserReport(){return {version:'0.5',ecology:'0.4',storageAvailable:!!touchUI.db,standalone:!!navigator.standalone,userAgent:navigator.userAgent,protocol:location.protocol,viewport:[innerWidth,innerHeight],dish:[canvas.width,canvas.height],view:viewMode,safeMode:atlasDisabled,atlasPixels:atlas?atlas.width*atlas.height:0,canvasSurfaces:document.querySelectorAll('canvas').length+(atlas?1:0)+(background?1:0),firstFrame:bootReady,failures:renderFailures,error:primaryError,tick:world.tick,fullscreen:!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)};}
+function safeRenderer(){
+ atlasDisabled=true;clearStamps();if(atlas){atlas.width=1;atlas.height=1;}atlas=null;atlasCtx=null;
+ lightRender=false;resize();toast('Safe renderer: live paths, no sprite atlas, lower pixel density.');
+}
+$('fillBtn').onclick=$('fieldFill').onclick=fillView;
+$('fieldPause').onclick=()=>setPaused(!paused);$('fieldFit').onclick=()=>$('fitBtn').click();
+$('fieldFull').onclick=$('fullscreenBtn').onclick=toggleFullscreen;$('labFullscreen').onclick=()=>{closeDialogs();toggleFullscreen();};
+$('fieldHide').onclick=()=>setView('cinema');$('revealUI').onclick=()=>setView(lastVisibleMode);
+$('layoutSelect').onchange=e=>setView(e.target.value);document.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{setView(b.dataset.layout);closeDialogs();});
+$('labReplay').onclick=()=>{reset($('labSeed').value,$('labPreset').value);dialogPause=false;closeDialogs();};
+$('labPreset').innerHTML=$('preset').innerHTML;$('safeRenderBtn').onclick=safeRenderer;
+$('diagnosticsBtn').onclick=()=>{$('browserDiagnostics').textContent=JSON.stringify(browserReport(),null,2);$('browserDiagnostics').classList.remove('hidden');};
+$('copyDiagnostics').onclick=async()=>{const text=JSON.stringify(browserReport(),null,2);$('browserDiagnostics').textContent=text;$('browserDiagnostics').classList.remove('hidden');try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);toast('Diagnostics copied.');}else toast('Diagnostics shown below; copy this text.');}catch(e){toast('Diagnostics shown below; copy this text.');}};
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>{const full=!!(document.fullscreenElement||document.webkitFullscreenElement);$('fieldFull').textContent=full?'↙':'⛶';requestResize();});
+canvas.addEventListener('contextlost',e=>{e.preventDefault();setPaused(true);primaryError='Main canvas context lost';if(window.PetriBoot)PetriBoot.fail(primaryError);});
+canvas.addEventListener('contextrestored',()=>{primaryError=null;bootReady=false;clearStamps();makeBackground();requestResize();});
+window.addEventListener('pageshow',()=>{lastFrame=0;accumulator=0;requestResize();});
+function frame(ms){
+ try{
+ if(document.hidden){lastFrame=0;accumulator=0;raf=requestAnimationFrame(frame);return;}
+ const elapsed=lastFrame?Math.min(.12,(ms-lastFrame)/1000):0;lastFrame=ms;
+ if(!paused){accumulator+=elapsed*speed;let count=0;while(accumulator+1e-9>=DT&&count<8){world.step();accumulator=Math.max(0,accumulator-DT);count++;}slow=accumulator>=DT;if(accumulator>DT*60)accumulator=DT*60;}
+ if(ms-lastUI>350){world.reindex();updateUI();lastUI=ms;}
+ if((!paused||touchUI.dirty)&&ms-touchUI.lastDraw>=16){draw();touchUI.lastDraw=ms;touchUI.dirty=false;frames++;}
+ if(ms-lastPerf>1000){fps=frames*1000/(ms-lastPerf||1000);frames=0;lastPerf=ms;$('perf').textContent=(slow?'Pacing limited · ':'')+'30 Hz simulation · '+Math.round(fps)+' fps';}
+ raf=requestAnimationFrame(frame);
+ }catch(e){
+ renderFailures++;primaryError=String(e.stack||e);setPaused(true);
+ if(!atlasDisabled&&renderFailures===1){try{safeRenderer();primaryError=null;touchUI.dirty=true;raf=requestAnimationFrame(frame);toast('Switched to compatibility drawing. The dish is paused.');return;}catch(_){} }
+ if(window.PetriBoot)PetriBoot.fail('Engine stopped: '+e.message);console.error(e);
+ }
+}
+/* PETRI touch shell v0.5. Camera, interface and persistence only.
+   Core + phenotype modules deliberately remain byte-identical to v0.4. */
+const touchUI={tab:'life',expanded:false,repeat:false,menuTab:'view',returnFocus:null,pendingConfirm:null,avatarKeys:new Map(),recovery:null,recoveryPending:false,db:null,dbFailed:false,saving:false,lastSavedTick:-1,lastSavedFingerprint:null,lastSavedAt:0,checkpointEpoch:0,lastDraw:0,dirty:true};
+const mobileSheet=()=>innerWidth<=700;
+function showInspector(expand=false){
+ $('inspector').classList.add('open');document.body.classList.add('inspector-open');$('closeInspector').style.display='';
+ touchUI.expanded=expand||!mobileSheet();$('inspector').classList.toggle('expanded',touchUI.expanded);
+ $('expandInspector').textContent=touchUI.expanded?'Less detail ↓':'More detail ↑';
+ requestResize();requestAnimationFrame(()=>{resize();focusSelected();drawPreview();});
+}
+function hideInspector(){
+ $('inspector').classList.remove('open','expanded');document.body.classList.remove('inspector-open');touchUI.expanded=false;
+ requestResize();
+}
+function setInspectorTab(tab){
+ if(!['life','genes','family'].includes(tab))return;
+ touchUI.tab=tab;$('inspector').dataset.tab=tab;
+ document.querySelectorAll('[data-inspector-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.inspectorTab===tab)));
+ document.querySelectorAll('[data-inspector-page]').forEach(p=>p.hidden=p.dataset.inspectorPage!==tab);
+ $('inspectorScroll').scrollTop=0;
+ if(tab!=='life'&&mobileSheet()){touchUI.expanded=true;$('inspector').classList.add('expanded');$('expandInspector').textContent='Less detail ↓';}
+ drawPreview();drawFamily();
+}
+function focusSelected(){
+ const p=selected();if(!p||p.dead)return;
+ // Follow the specimen in the visible part of the field, above a phone's peek sheet.
+ let targetY=ch*.5;
+ if(mobileSheet()&&$('inspector').classList.contains('open')){
+  const vr=$('viewport').getBoundingClientRect(),ir=$('inspector').getBoundingClientRect();
+  const usable=Math.max(90,Math.min(ch,ir.top-vr.top));targetY=usable*.54;
+ }
+ camX=p.x;camY=p.y-(targetY-ch/2)/(fit*zoom);draw();
+}
+function explainGene(index){
+ const p=selected();if(!p)return;setInspectorTab('genes');
+ geneUI.forEach((u,i)=>u.row.classList.toggle('focused',i===index));
+ $('geneMeaning').textContent=GENE_NAMES[index]+': '+geneDescription(p.type,index)+'. Parent '+(p.parentGenes[index]*100).toFixed(1)+' → this cell '+(p.genes[index]*100).toFixed(1)+'.';
+}
+function drawFamily(){
+ if(touchUI.tab!=='family'||!$('inspector').classList.contains('open'))return;
+ const p=selected(),panel=studyCanvas('familyCanvas',150);if(!p||!panel)return;
+ const prior=p.parentGenes||p.genes,portraits=[genotypePortrait(p.type,prior,p.lineage),genotypePortrait(p.type,p.genes,p.lineage)];
+ const maximum=Math.max(...portraits.map(q=>q.radius*(q.type===1?1+q.reach/Math.max(5,q.radius):1.4)));
+ const unit=Math.min(3.8,(panel.w/2-16)/(2*maximum),128/(2*maximum));
+ portraits.forEach((q,i)=>{panel.g.save();panel.g.translate(panel.w*(i+.5)/2,75);panel.g.rotate(q.type===0?0:-.28);drawOrganism(panel.g,q,q.radius*unit,0,2);panel.g.restore();});
+ $('familyParent').textContent=p.parentId?'Parent #'+p.parentId:'Founder at birth';$('familyCurrent').textContent='#'+p.id+' · generation '+p.generation;
+}
+function drawAvatars(){
+ for(const c of document.querySelectorAll('[data-avatar]')){
+  const r=c.getBoundingClientRect();if(r.width<1||r.height<1)continue;
+  const type=Number(c.dataset.avatar),isFounder=c.id.indexOf('addAvatar')===0;
+  const living=isFounder?null:(world.cells.find(p=>p.type===type&&p.id===selectedId)||evolvedSpecimen(type));
+  const genes=living?living.genes:C.BASE[type],lineage=living?living.lineage:900+type;
+  const key=type+'|'+genes.join(',')+'|'+lineage+'|'+r.width+'|'+r.height;
+  if(touchUI.avatarKeys.get(c.id)===key)continue;
+  touchUI.avatarKeys.set(c.id,key);
+  const ratio=Math.min(1.5,window.devicePixelRatio||1);c.width=Math.round(r.width*ratio);c.height=Math.round(r.height*ratio);
+  const g=c.getContext('2d');if(!g)continue;g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,r.width,r.height);
+  const p=genotypePortrait(type,genes,lineage),ext=type===1?Math.max(1.55,1+p.reach/p.radius):1.4;
+  g.save();g.translate(r.width/2,r.height/2);g.rotate(type===0?0:-.28);drawOrganism(g,p,Math.min(r.width,r.height)/(ext*2+.3),0,2);g.restore();
+ }
+}
+function updateTouchUI(census=world.evolutionCensus()){
+ $('timeCompact').textContent=fmtTime(world.time);$('runStatus').textContent=paused?'paused':($('preset').selectedOptions[0]?.textContent||'living pond').toLowerCase();
+ $('habitatLabel').textContent=$('preset').selectedOptions[0]?.textContent||'Living pond';
+ document.body.classList.toggle('is-paused',paused);
+ for(let i=0;i<4;i++){
+  $('shortGen'+i).textContent='G'+census[i].generation;
+  const b=document.querySelector('.species-card[data-species="'+i+'"]');
+  b.classList.toggle('selected-species',!!selected()&&selected().type===i&&$('inspector').classList.contains('open'));b.classList.toggle('extinct',census[i].count===0);
+  b.setAttribute('aria-label',SPECIES[i].name+': '+census[i].count+' alive, highest living generation '+census[i].generation+'. Inspect a living specimen.');
+ }
+ const p=selected();
+ for(const [id,v] of [['body',p?p.health/p.hMax:0],['energy',p?p.energy/p.eMax:0],['gut',p?p.gut/(p.eMax*.28):0]]){
+  $(id+'Gauge').style.setProperty('--level',clamp(v*100,0,100)+'%');
+  $(id+'Gauge').setAttribute('aria-label',(id==='energy'?'Reserves':id==='gut'?'Digestion':'Body')+' '+Math.round(clamp(v*100,0,100))+' percent');
+ }
+ $('quickUndo').disabled=!undoState;$('pacingNote').hidden=!slow;
+ drawAvatars();drawFamily();drawFullSpecimen();
+ if($('evolutionDialog').classList.contains('open'))drawChart();
+}
+function setMenuTab(tab){
+ if(!['view','experiment','runs'].includes(tab))return;
+ touchUI.menuTab=tab;
+ document.querySelectorAll('[data-menu-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.menuTab===tab)));
+ document.querySelectorAll('[data-menu-page]').forEach(p=>p.hidden=p.dataset.menuPage!==tab);
+ $('labDialog').querySelector('.dialog').scrollTop=0;
+}
+function openAdd(){
+ setTool('inspect');$('addTray').hidden=false;$('addTool').setAttribute('aria-expanded','true');drawAvatars();
+}
+function closeAdd(){$('addTray').hidden=true;$('addTool').setAttribute('aria-expanded','false');}
+function setBackgroundInert(value){
+ for(const id of ['appHeader','censusStrip','viewport','inspector','controlDock','addTray','actionRibbon','revealUI']){
+  const e=$(id);if('inert' in e)e.inert=value;
+ }
+ document.body.classList.toggle('modal-open',value);
+}
+function requestConfirm(title,message,fn){
+ const back=document.querySelector('.dialog-back.open')?.id||null;
+ touchUI.pendingConfirm={fn,back};$('confirmTitle').textContent=title;$('confirmText').textContent=message;openDialog('confirmDialog');
+}
+function applyRestored(data){
+ // Validate completely before replacing the live world. Invalid files never clear it.
+ const next=World.restore(JSON.parse(JSON.stringify(data)));
+ world=next;selectedId=null;selectedRef=null;undoState=null;accumulator=0;lastFrame=0;touchUI.checkpointEpoch++;
+ $('seed').value=world.seed;$('preset').value=world.preset;clearStamps();makeBackground();touchUI.avatarKeys.clear();syncParams();
+ selectedRef=world.cells.find(p=>p.type===3)||world.cells[0]||null;selectedId=selectedRef?selectedRef.id:null;
+ hideInspector();updateUI();resize();if(initialTouch||mobileSheet())fillView();else $('fitBtn').click();return world.fingerprint();
+}
+function openRecoveryDB(){
+ return new Promise((resolve,reject)=>{
+  if(!window.indexedDB){reject(new Error('Local recovery storage is unavailable.'));return;}
+  let done=false;const timer=setTimeout(()=>{if(!done){done=true;reject(new Error('Local recovery storage timed out.'));}},3500);
+  let req;try{req=indexedDB.open('petri-living-lineages',1);}catch(e){clearTimeout(timer);reject(e);return;}
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('runs'))req.result.createObjectStore('runs');};
+  req.onerror=()=>{if(!done){done=true;clearTimeout(timer);reject(req.error||new Error('Local recovery storage denied.'));}};
+  req.onblocked=()=>{if(!done){done=true;clearTimeout(timer);reject(new Error('Recovery is open in another window.'));}};
+  req.onsuccess=()=>{if(done){req.result.close();return;}done=true;clearTimeout(timer);const db=req.result;db.onversionchange=()=>{db.close();touchUI.db=null;};resolve(db);};
+ });
+}
+function dbRead(){return new Promise((resolve,reject)=>{try{const req=touchUI.db.transaction('runs','readonly').objectStore('runs').get('latest');req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);}catch(e){reject(e);}});}
+function dbWrite(record){return new Promise((resolve,reject)=>{try{const tx=touchUI.db.transaction('runs','readwrite');tx.objectStore('runs').put(record,'latest');tx.oncomplete=()=>resolve(true);tx.onabort=tx.onerror=()=>reject(tx.error||new Error('Local recovery write failed.'));}catch(e){reject(e);}});}
+function setRecoveryStatus(text){$('checkpointStatus').textContent=text;$('restoreRecovery').disabled=!touchUI.recovery;$('checkpointNow').disabled=touchUI.dbFailed||touchUI.saving;}
+async function checkpoint(manual=false){
+ if(touchUI.recoveryPending||touchUI.saving||!touchUI.db||touchUI.dbFailed)return false;
+ const fingerprint=world.fingerprint();
+ if(!manual&&fingerprint===touchUI.lastSavedFingerprint)return true;
+ touchUI.saving=true;const epoch=touchUI.checkpointEpoch;
+ try{
+  const record={app:'PETRI',uiVersion:'0.5',savedAt:Date.now(),state:JSON.parse(JSON.stringify(world.snapshot()))};
+  await dbWrite(record);
+  if(epoch!==touchUI.checkpointEpoch)return false;
+  touchUI.recovery=record;touchUI.lastSavedTick=record.state.tick;touchUI.lastSavedFingerprint=fingerprint;touchUI.lastSavedAt=record.savedAt;
+  setRecoveryStatus('Recovery at '+fmtTime(record.state.tick*DT)+' · '+record.state.cells.length+' organisms. '+(manual?'Saved now.':'Updated automatically.'));
+  if(manual)toast('Recovery point stored on this device.');return true;
+ }catch(e){setRecoveryStatus('Recovery could not be saved: '+e.message+'. Export a run instead.');return false;}
+ finally{touchUI.saving=false;$('checkpointNow').disabled=touchUI.dbFailed;}
+}
+async function initRecovery(){
+ if(location.hash.includes('qa')){setRecoveryStatus('QA mode: automatic recovery disabled.');return;}
+ try{
+  touchUI.db=await openRecoveryDB();touchUI.recovery=await dbRead();
+  const rec=touchUI.recovery;
+  if(rec&&rec.state){
+   // Probe validity without mutating the current world.
+   World.restore(JSON.parse(JSON.stringify(rec.state)));
+   touchUI.recoveryPending=true;
+   $('recoveryDescription').textContent=rec.state.cells.length+' organisms at '+fmtTime(rec.state.tick*DT)+', saved '+new Date(rec.savedAt).toLocaleString()+'. Continue their exact inherited history.';
+   setRecoveryStatus('Stored dish: '+fmtTime(rec.state.tick*DT)+' · '+rec.state.cells.length+' organisms.');openDialog('recoveryDialog');
+  }else setRecoveryStatus('Recovery is available. A point is saved every 20 seconds of viewing.');
+ }catch(e){touchUI.dbFailed=true;setRecoveryStatus('Local recovery unavailable. Export / import still work. '+e.message);}
+}
+function installReport(){
+ const standalone=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+ const proto=location.protocol;
+ $('installStatus').textContent=standalone?'Running as a Home Screen app. The interface respects the device’s safe areas.':proto==='file:'?'You opened the standalone HTML. To install a Home Screen app, open the web-app version at a Safari web address.':window.isSecureContext?'This is a secure webpage. The supplied hosted web-app build can be installed from Safari’s Share menu.':'This webpage can run the simulation. Offline installation requires HTTPS, not plain local-network HTTP.';
+}
+function normalRenderer(){atlasDisabled=false;renderFailures=0;clearStamps();touchUI.avatarKeys.clear();resize();toast('Normal renderer enabled.');}
+function drawMobileCursor(){/* The main renderer already draws the world-space tool radius. */}
+function initTouch(){
+ document.querySelectorAll('[data-inspector-tab]').forEach(b=>b.onclick=()=>setInspectorTab(b.dataset.inspectorTab));
+ document.querySelectorAll('[data-menu-tab]').forEach(b=>b.onclick=()=>setMenuTab(b.dataset.menuTab));
+ $('seeGenesBtn').onclick=()=>{setInspectorTab('genes');showInspector(true);};
+ $('expandInspector').onclick=()=>{if(touchUI.expanded){setInspectorTab('life');touchUI.expanded=false;$('inspector').classList.remove('expanded');$('expandInspector').textContent='More detail ↑';focusSelected();}else showInspector(true);};
+ $('sheetGrip').onclick=()=>{$('expandInspector').click();};
+ let grip=null,suppressGrip=false;
+ $('sheetGrip').addEventListener('pointerdown',e=>{grip={y:e.clientY};suppressGrip=false;try{$('sheetGrip').setPointerCapture(e.pointerId);}catch(_){};});
+ $('sheetGrip').addEventListener('pointerup',e=>{if(!grip)return;const d=e.clientY-grip.y;grip=null;if(Math.abs(d)>28){suppressGrip=true;e.preventDefault();if(d<0)showInspector(true);else if(touchUI.expanded){setInspectorTab('life');touchUI.expanded=false;$('inspector').classList.remove('expanded');$('expandInspector').textContent='More detail ↑';focusSelected();}else hideInspector();}});
+ $('sheetGrip').addEventListener('click',e=>{if(suppressGrip){e.stopImmediatePropagation();suppressGrip=false;}},true);
+ $('sheetGrip').addEventListener('pointercancel',()=>grip=null);
+ $('closeInspector').onclick=hideInspector;
+ $('addTool').onclick=()=>{$('addTray').hidden?openAdd():closeAdd();};$('emptyAdd').onclick=openAdd;$('closeAdd').onclick=closeAdd;
+ $('cancelTool').onclick=()=>setTool('inspect');$('quickUndo').onclick=()=>$('undoBtn').click();
+ $('repeatTool').onclick=()=>{touchUI.repeat=!touchUI.repeat;$('repeatTool').textContent='Repeat: '+(touchUI.repeat?'on':'off');$('repeatTool').setAttribute('aria-pressed',String(touchUI.repeat));};
+ $('dismissHint').onclick=()=>{$('firstHint').hidden=true;try{localStorage.setItem('petri-touch-hint','seen');}catch(_){}};
+ try{if(localStorage.getItem('petri-touch-hint'))$('firstHint').hidden=true;}catch(_){}
+ geneUI.forEach((u,i)=>{u.row.tabIndex=0;u.row.setAttribute('role','button');u.row.setAttribute('aria-label','Explain '+GENE_NAMES[i]);u.row.onclick=()=>explainGene(i);u.row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();explainGene(i);}};});
+ $('fieldInspector').onclick=$('mobileInspector').onclick=()=>{$('inspector').classList.contains('open')?hideInspector():showInspector();};
+ $('followBtn').onclick=()=>{follow=!follow;$('followBtn').setAttribute('aria-pressed',String(follow));$('followBtn').textContent=follow?'Following':'Follow';if(follow)focusSelected();else draw();};
+ $('portraitBtn').onclick=()=>openDialog('specimenDialog');$('specimen').onclick=()=>openDialog('specimenDialog');$('fullGenes').onclick=()=>{closeDialogs();setInspectorTab('genes');showInspector(true);};$('fullFamily').onclick=()=>{closeDialogs();setInspectorTab('family');showInspector(true);};$('normalRenderBtn').onclick=normalRenderer;$('homeScreenBtn').onclick=()=>{installReport();openDialog('installDialog');};
+ $('autoLineageBtn').onclick=()=>{autoLineage=!autoLineage;$('autoLineageBtn').setAttribute('aria-pressed',String(autoLineage));$('autoLineageBtn').textContent='Follow descendants: '+(autoLineage?'on':'off');};
+ $('labReplay').onclick=()=>{const seed=$('labSeed').value||'petri-09',preset=$('labPreset').value;requestConfirm('Start another dish?','This replaces the current population. Export a run first to keep its full history.',()=>{reset(seed,preset);dialogPause=false;closeDialogs();touchUI.lastSavedTick=-1;hideInspector();toast('Restarted from seed '+seed+'.');});};
+ $('newSeedBtn').onclick=()=>requestConfirm('A new beginning?','This starts a fresh seeded habitat, rather than branching the current population.',()=>{const a=new Uint32Array(1);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else a[0]=Date.now()>>>0;reset('pond-'+a[0].toString(36),$('labPreset').value);dialogPause=false;closeDialogs();hideInspector();});
+ $('confirmAction').onclick=()=>{const p=touchUI.pendingConfirm;if(!p)return;touchUI.pendingConfirm=null;p.fn();};
+ $('checkpointNow').onclick=()=>checkpoint(true);
+ $('restoreRecovery').onclick=()=>{if(!touchUI.recovery)return;requestConfirm('Return to the recovery point?','This rewinds the current dish to '+fmtTime(touchUI.recovery.state.tick*DT)+'.',()=>{applyRestored(touchUI.recovery.state);closeDialogs();toast('Exact recovery point restored.');});};
+ $('continueRecovery').onclick=()=>{if(touchUI.recovery){touchUI.recoveryPending=false;applyRestored(touchUI.recovery.state);}closeDialogs();};
+ $('skipRecovery').onclick=()=>{touchUI.recoveryPending=false;closeDialogs();};
+ // Touch selects a living representative and brings it into the uncovered field.
+ document.querySelectorAll('[data-species]').forEach(b=>b.onclick=()=>{
+  const list=world.cells.filter(p=>p.type===Number(b.dataset.species)).sort((a,b)=>b.generation-a.generation||b.id-a.id);
+  if(!list.length){toast(SPECIES[Number(b.dataset.species)].name+' is extinct in this dish. Add introduces a new founder.');return;}
+  const at=list.findIndex(p=>p.id===selectedId),p=list[(at+1)%list.length];select(p,true);
+ });
+ window.addEventListener('pagehide',()=>{checkpoint();accumulator=0;lastFrame=0;});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint();});
+ window.addEventListener('pageshow',()=>{accumulator=0;lastFrame=0;touchUI.dirty=true;requestResize();});
+ setInterval(()=>{if(!document.hidden&&!location.hash.includes('qa'))checkpoint();},20000);
+ // Optional only: a missing manifest/cache must not affect the standalone game.
+ if(document.querySelector('link[rel=manifest]')&&'serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){
+  navigator.serviceWorker.register('./sw.js').catch(e=>console.info('Offline cache unavailable:',e.message));
+ }
+}
+
+function drawFullSpecimen(){
+ if(!$('specimenDialog').classList.contains('open'))return;
+ const p=selected(),c=$('specimenFull'),r=c.getBoundingClientRect();if(!p||r.width<1)return;
+ const ratio=Math.min(1.65,window.devicePixelRatio||1);const ww=Math.round(r.width*ratio),hh=Math.round(r.height*ratio);if(c.width!==ww)c.width=ww;if(c.height!==hh)c.height=hh;
+ const g=c.getContext('2d');if(!g)return;g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,r.width,r.height);
+ const extent=p.type===1?Math.max(1.5,1+p.reach/p.radius):1.4;
+ g.save();g.translate(r.width/2,r.height/2);circle(g,0,0,Math.min(r.width,r.height)*.43,null,'#b2c8ab22',1);g.rotate(p.type===0?0:-.28);drawOrganism(g,p,Math.min(r.width-30,r.height-20)/(2*extent),world.time,2,p.dead);g.restore();
+ $('specimenFullTitle').textContent=SPECIES[p.type].name+' · generation '+p.generation;$('specimenFullTitle').style.color=SPECIES[p.type].color;
+ $('specimenFullMeta').textContent='#'+p.id+' · '+(p.dead?'Deceased':STATE_NAMES[p.state]||p.state)+' · Body '+Math.round(p.health/p.hMax*100)+'% · Reserves '+Math.round(p.energy/p.eMax*100)+'%';
+}
+
+buildGenes();initTouch();try{const saved=localStorage.getItem('petri-ui-scale');if(saved)setUIScale(saved);}catch(_){}
+makeBackground();setView('field');selectedRef=world.cells.find(p=>p.type===3)||world.cells[0];selectedId=selectedRef?selectedRef.id:null;
+resize();if(initialTouch||mobileSheet())fillView();syncParams();updateUI();raf=requestAnimationFrame(frame);initRecovery();
+// A narrow read/test surface for automated QA. Rendering does not advance the ecology.
+window.PetriLab={
+ get world(){return world;},get paused(){return paused;},setPaused,draw,resize,reset,
+ step(n=1){world.step(n);world.reindex();updateUI();draw();return world.fingerprint();},
+ snapshot(){return JSON.parse(JSON.stringify(world.snapshot()));},
+ restore(data){return applyRestored(data);},
+ setZoom,select(id){select(world.cells.find(p=>p.id===id));},fingerprint(){return world.fingerprint();},
+ stop(){cancelAnimationFrame(raf);setPaused(true);},setView,fillView,toggleFullscreen,safeRenderer,browserReport,stampCacheSize(){return stampCache.size;},toScreen,toWorld,drawOrganism,drawTraitStudy,genotypePortrait,setUIScale,drawEvolution,inspectEvolved,branchFuture,openDialog,closeDialogs,setInspectorTab,showInspector,hideInspector,setMenuTab,drawAvatars,drawFamily,setTool,setSpeed,checkpoint,applyRestored,get touchUI(){return touchUI;}
+};
+})();
+
+</script></body></html>
